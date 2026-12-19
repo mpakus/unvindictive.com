@@ -4,6 +4,19 @@ Unvindictive tracks visible hits on a stationary paper target, scores them and s
 
 [Development plan](tasks/plan.md) · [Task checklist](tasks/todo.md) · [Agent guide](AGENTS.md)
 
+## Screenshots
+
+Choose a target, mark hits, correct a score, preview a shareable image and review past series. These screenshots use demo data on an iPhone 17 Pro simulator. Select any image to see it at full size.
+
+<p align="center">
+  <a href="docs/screenshots/new-series.png" title="Start a series"><img src="docs/screenshots/new-series.png" width="250" alt="New series with a 170 mm ring target and options to open the camera or try demo mode"></a>
+  <a href="docs/screenshots/target-settings.png" title="Choose a target"><img src="docs/screenshots/target-settings.png" width="250" alt="Four-center layout with a 4.5 mm hole diameter and line touches enabled"></a>
+  <a href="docs/screenshots/demo-series.png" title="Track hits"><img src="docs/screenshots/demo-series.png" width="250" alt="Five numbered hits on a ring target with a total score of 38"></a>
+  <a href="docs/screenshots/edit-hit.png" title="Edit a hit"><img src="docs/screenshots/edit-hit.png" width="250" alt="Editor for hit 3 with seven points selected and options to move or delete the marker"></a>
+  <a href="docs/screenshots/share-preview.png" title="Preview before sharing"><img src="docs/screenshots/share-preview.png" width="250" alt="Annotated target ready to share as a full series or an individual hit"></a>
+  <a href="docs/screenshots/history.png" title="Review history"><img src="docs/screenshots/history.png" width="250" alt="Six saved demo series with target thumbnails, hit counts and scores"></a>
+</p>
+
 ## Installation
 
 ### iPhone
