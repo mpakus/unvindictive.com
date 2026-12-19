@@ -51,7 +51,8 @@ jobs:
       - name: Build universal APK without signing credentials
         env:
           UNVINDICTIVE_UNSIGNED_APK: 'true'
-        run: flutter build apk --release --no-pub --build-name="$VERSION" --build-number="$BUILD"
+        # Resolve in release mode so Flutter excludes integration_test from the registrant.
+        run: flutter build apk --release --build-name="$VERSION" --build-number="$BUILD"
       - name: Test signing with a disposable certificate
         if: github.event_name == 'workflow_dispatch'
         run: bash tool/release/sign-apk.sh build/app/outputs/flutter-apk/app-release.apk preview.apk
