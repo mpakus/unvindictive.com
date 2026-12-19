@@ -1,51 +1,55 @@
-# Unvindictive · локальная бета 0.1.0 (1)
+# Unvindictive · Local beta 0.1.0 (1)
 
-Тренировочное приложение для одного телефона, установленного вертикально рядом со спортсменом. Камера наблюдает за одним неподвижным бумажным листом. Можно учитывать видимые пробоины, исправлять баллы и делиться снимками серии. На дистанции 10 м результат зависит от объектива, освещения и контраста бумаги. Эта версия предназначена для проверки на устройстве.
+Unvindictive tracks visible hits on a stationary paper target, scores them and saves marked images for sharing. Mount one phone upright next to the shooter. At 10 m, the lens, lighting and contrast of the paper determine how much detail the camera can capture. This beta is ready for device testing.
 
-## Установка
+[Development plan](tasks/plan.md) · [Task checklist](tasks/todo.md) · [Agent guide](AGENTS.md)
+
+## Installation
+
+### iPhone
+
+Requires iOS 15 or later. The local arm64 build is unsigned. Sign the project in Xcode to install it on your iPhone. See the [Flutter guide to pairing and code signing](https://docs.flutter.dev/platform-integration/ios/setup).
+
+1. Connect your unlocked iPhone to the Mac. Tap **Trust** and, if prompted, enable **Developer Mode** under **Settings → Privacy & Security**.
+2. Open [Runner.xcworkspace](ios/Runner.xcworkspace). Add your Apple Account in Xcode settings if you have not already done so.
+3. Select the **Runner** project, then the **Runner** target. Under **Signing & Capabilities**, leave **Automatically manage signing** enabled and choose your **Team**. The default bundle ID is `com.unvindictive.target`. If Xcode reports it is taken, use an ID unique to your team.
+4. Select your iPhone as the destination. To run the app independently of the Mac, go to **Product → Scheme → Edit Scheme → Run** and set **Build Configuration** to **Release**. Choose **Product → Run**. Trust the certificate on the phone if iOS asks.
+
+Once signing is set up, double-click [Install-iPhone.command](tool/Install-iPhone.command) in Finder. The script builds and launches the release when exactly one physical iPhone is available. Alternatively, use `rtk proxy flutter devices` to find the device ID, then run `rtk proxy flutter run --release -d DEVICE_ID`. The simulator can exercise the interface and file storage. Camera performance requires a physical phone.
 
 ### Android
 
-На этом Mac готов [универсальный APK](output/beta/Unvindictive-0.1.0-beta1.apk). Передайте файл на телефон и откройте его. Если система запросит разрешение на установку из выбранного источника, используйте его только для доверенного файла. Поддерживаются Android API 24 и новее, arm64-v8a, armeabi-v7a и x86_64. Выпуск подписан локальным отладочным ключом для тестирования. Для обновления поверх существующей установки понадобится тот же ключ.
+Transfer the [universal APK](output/beta/Unvindictive-0.1.0-beta1.apk) from this Mac to the phone and open it. If Android asks for permission to install from this source, grant it only for a file you trust. The local APK is a build artifact and is excluded from Git.
 
-При подключении одного Android по USB с разрешённой отладкой можно установить файл с этого Mac. [Документация adb](https://developer.android.com/tools/adb).
+The app supports Android API 24 and later on arm64-v8a, armeabi-v7a and x86_64. This release uses a local debug signing key for testing. Updates over an existing install require the same key.
+
+To install from this Mac over USB, connect one Android device with USB debugging enabled. See the [Android Debug Bridge guide](https://developer.android.com/tools/adb).
 
 ```sh
 rtk proxy /opt/homebrew/share/android-commandlinetools/platform-tools/adb install -r output/beta/Unvindictive-0.1.0-beta1.apk
 ```
 
-### iPhone
+## First test without shooting
 
-Минимальная версия iOS 15. Подготовлена сборка arm64 без подписи. Чтобы установить её на свой iPhone, подпишите проект в Xcode. [Порядок подключения и подписи в документации Flutter](https://docs.flutter.dev/platform-integration/ios/setup).
+1. On **New series**, choose **Rings** and tap **Try without a camera**. Tap the center for 10 points and add another hit. Tap a hit card to change its score or move the marker. Press and hold to add a second hit in the same spot. An **M** next to the hit number indicates a manual entry or edit.
+2. Tap **Share** and switch between **Full series** and individual hits. The preview stays on the phone until you choose **Share image** and select a destination. Tap the circular arrow to start a new series. The previous series remains in **History** on the home screen. Changes are saved after each edit.
+3. Print the [Rings sheet](output/pdf/training-sheets.pdf) on A4 at 100% with page fitting off. Check the 100 mm line with a ruler. Secure the sheet in good light. Start close to the sheet, then repeat at 10 m. Use the [two camera test sheets](output/pdf/camera-test-10m.pdf) to compare detail across lenses.
+4. Choose **Rings** with a diameter of 170 mm, then **Open camera**. Keep the phone and sheet still and parallel. Select a rear lens if several are available. Zoom until the full pattern fits in the frame. **Auto** looks for dark printing on light paper, zooms and focuses. Check the alignment by eye. Tap to reposition the frame and focus, drag to move it, or use the **Frame** slider to resize it.
+5. Align the four corners of the frame with the marks on the paper. Tap **Start series** and wait for **Detecting hits**. Add a dark dot about 5–6 mm across on a white area and move your hand away. Look for one marker. Repeat with a light sticker on a dark area. Reset the series with the same sheet in place. Existing dots should stay out of the new count.
+6. A question mark indicates a hit that needs review. It contributes no points until confirmed. Tap **Pause** to add a missed hit manually. Hold to mark a repeat. If the camera moves, use **Pause → Frame** to realign the guide. Review uncertain hits before finishing. You can view, export and delete archived series.
+7. At 10 m, record the phone model, lens, zoom, frame width in pixels, actual mark diameter, lighting, missed hits, duplicates and scoring errors. Record dark areas and hits near scoring lines separately.
 
-1. Подключите разблокированный iPhone к Mac, подтвердите доверие и при необходимости включите «Режим разработчика» в разделе «Конфиденциальность и безопасность».
-2. Откройте [Runner.xcworkspace](ios/Runner.xcworkspace). В настройках Xcode добавьте свой Apple Account, если он ещё не подключён.
-3. Выберите проект Runner, затем цель Runner и раздел Signing & Capabilities. Оставьте Automatically manage signing включённым и укажите свою Team. Идентификатор по умолчанию — `com.unvindictive.target`. Если Xcode сообщает, что он занят, задайте уникальный для своей команды.
-4. Выберите iPhone в качестве устройства. Для автономного теста в Product → Scheme → Edit Scheme → Run установите Build Configuration в Release. Запустите Product → Run. Подтвердите доверие сертификату на телефоне, если iOS запросит.
+## Features and limits
 
-После настройки подписи можно открыть [Install-iPhone.command](tool/Install-iPhone.command) двойным щелчком в Finder. Скрипт запускает локальную release-сборку при наличии одного доступного физического iPhone. Альтернативная команда — `rtk proxy flutter run --release -d DEVICE_ID`. Список устройств доступен через `rtk proxy flutter devices`. Запуск на симуляторе проверяет интерфейс и файлы, камера симулятора для этой проверки не подходит.
+- **Four practice layouts.** Rings has ten equal scoring rings. 4 centers has four circles. Zones scores three octagons at 10, 7 and 4 points. Custom target allows manual scores on arbitrary paper. Turn on **Count line touches** to use the edge of a hole for scoring. By default, the center determines the score. These are practice rules.
+- **Offline storage.** The app saves JSON records and grayscale JPEG crops in its own folder. Sharing creates an annotated PNG. Empty series are discarded. This build records neither video nor audio.
+- **Detection.** The app counts visible changes in the paper. It can miss a shot that leaves no new visible trace, a miss outside the sheet or a hole too small to resolve. Check the frame after using **Auto**. The current square guide has no independent four-corner perspective adjustment.
+- **Interruptions.** Realign the sheet when returning from the background. Tracking stops during pauses and while the app is in the background. With stable lighting and a steady image, the detector uses three frames to establish the reference and three to confirm a change.
+- **Implementation.** Flutter camera plugins use AVFoundation and CameraX. A Dart isolate processes the YUV luminance channel in a 448 × 448 analysis area. Frames are sampled at least 125 ms apart. The pixel count on the setup screen refers to the input stream, which can include digital enlargement. The [plan](tasks/plan.md) explores C++ with OpenCV, SQLite and video after device measurements.
 
-## Первая проверка без стрельбы
+## Development and verification
 
-1. На экране «Новая серия» выберите «Попробовать без камеры». Коснитесь центра мишени и убедитесь, что видите 10 баллов. Добавьте ещё одну точку. Коснитесь карточки попадания, измените балл или перенесите отметку. Долгое нажатие добавляет повтор в то же место.
-2. Проверьте «Поделиться» и переключатель между всей серией и отдельным попаданием. Предпросмотр ничего не публикует. Кнопка со стрелкой по кругу начинает новую серию. Завершённая серия остаётся в истории на главном экране. Сохранение происходит после каждой правки.
-3. Распечатайте [лист «Кольца»](output/pdf/training-sheets.pdf) на A4 при 100% без подгонки. Проверьте отрезок 100 мм линейкой. Для первой проверки закрепите лист дома при хорошем свете. Начните с близкой дистанции, затем повторите с 10 м. [Контрольная пара A4](output/pdf/camera-test-10m.pdf) помогает сравнить детализацию разных объективов.
-4. Выберите «Кольца» с диаметром 170 мм и откройте камеру. Телефон и лист должны быть неподвижны и параллельны друг другу. Выберите задний объектив, если доступно несколько. Увеличьте лист так, чтобы разметка целиком помещалась в кадр. «Авто» пытается найти тёмную печать на светлой бумаге, увеличить её и сфокусироваться. Проверьте рамку глазами. Касание перемещает её и задаёт точку фокуса. Также доступны перетаскивание и ползунок размера.
-5. Совместите четыре угла рамки с угловыми метками листа. Нажмите «Начать серию» и дождитесь «Идёт распознавание». Поставьте тёмную точку диаметром около 5–6 мм на белой части листа и уберите руку. Должна появиться одна отметка. Повторите со светлой наклейкой на тёмном фоне. Сбросьте серию, не меняя листа. Старые точки не должны добавиться повторно.
-6. Спорные отметки обозначаются знаком вопроса и не входят в сумму до подтверждения. На паузе касание добавляет пропущенную отметку, удержание — повторную. После смещения камеры используйте «Пауза» → «Рамка» и заново совместите контуры. До завершения проверьте спорные результаты. Архив доступен для просмотра, экспорта и удаления.
-7. При проверке с 10 м запишите модель телефона, объектив, увеличение, размер рамки в пикселях, реальный диаметр следа, освещение, число пропусков, повторов и ошибочных баллов. На тёмном фоне и рядом с линиями отмечайте результаты отдельно.
-
-## Возможности и границы
-
-- Четыре учебных режима. Десять равных колец, четыре центра, фигурные зоны 10/7/4 и произвольный лист с ручными баллами. Для шаблонов можно выбрать счёт по центру или по касанию. Это тренировочные правила.
-- Приложение работает без сервера. В папке приложения сохраняются JSON и чёрно-белые JPEG выбранной области, для обмена создаётся размеченный PNG. Серии без отметок не сохраняются. Видео и звук не записываются.
-- Приложение считает различимые изменения бумаги. Невидимое наложение, промах вне листа и слишком мелкий след могут остаться незамеченными. Функция «Авто» требует проверки рамки. Коррекции перспективы по четырём независимым углам в этой версии нет.
-- После возвращения из фона снова совместите лист. События во время паузы и в фоне не отслеживаются. При непрерывном освещении и стабильном изображении детектор формирует опору за три кадра и подтверждает изменения за три кадра.
-- Плагины Flutter используют AVFoundation и CameraX. В первой бете яркостный канал YUV обрабатывается в отдельном изоляте Dart. Размер области анализа — 448 × 448 пикселей, период выборки не менее 125 мс. Число пикселей в рамке относится к входному потоку, включая цифровое увеличение. Вариант C++ с OpenCV, SQLite и видео из [плана](tasks/plan.md) отложен до измерений на телефонах.
-
-## Разработка и проверка
-
-Проверено с Flutter 3.47.0, Dart 3.13.0, Xcode 27.3, Android SDK 36 и JDK 17. Команды даны с используемым в рабочем окружении RTK. Сборки Android и iOS выполняйте последовательно, так как Flutter обновляет общие файлы регистрации плагинов.
+The local setup uses Flutter 3.47.0, Dart 3.13.0, Xcode 27.3, Android SDK 36 and JDK 17. Commands use the local RTK wrapper. Build Android and iOS sequentially because Flutter updates shared plugin registration files.
 
 ```sh
 rtk proxy flutter pub get
@@ -58,6 +62,8 @@ rtk proxy flutter build ios --release --no-codesign
 rtk proxy flutter build ios --debug --simulator
 ```
 
-Проверка листов использует Poppler (`pdftoppm`). Для повторной генерации листов есть [скрипт ReportLab](tool/generate_sheets.py). На одном прогоне контрольных листов обнаружены восемь из девяти искусственных изменений, включая три отправленных на проверку. Пропуск произошёл на чёрном фоне у тонкой светлой разметки. Эта проверка воспроизводит работу на цифровом изображении и не измеряет точность на реальных пробоинах.
+The sheet check uses Poppler's `pdftoppm`. Regenerate the [practice sheets](tool/generate_sheets.py) and [camera test sheets](tool/generate_camera_test.py) with Python and ReportLab. Both scripts accept `TARGET_FONT_DIR` for a folder containing Arial.ttf and Arial Bold.ttf.
 
-Локально прошли 32 теста и один интеграционный сценарий на симуляторе iPhone. Требуют проверки физические камеры, задержка и нагрев при длительной работе, отправка в стороннее приложение и точность на настоящих листах. Публикация в магазинах не выполнялась.
+The digital sheet check found eight of nine synthetic changes. Three of the eight required review. The missed dot fell on a black background near a thin light marking. This check measures behavior on digital images. Accuracy on real paper at 10 m remains unverified.
+
+Local checks passed for 32 tests and one iPhone simulator integration scenario. Physical cameras, sustained latency and heat, sharing to another app, and actual hole detection still need device testing. No build has been published to an app store.

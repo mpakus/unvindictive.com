@@ -158,20 +158,20 @@ void main() {
     addTearDown(() => tester.binding.setSurfaceSize(null));
     await tester.pumpWidget(MaterialApp(home: HistoryPage(store: store)));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Кольца'));
+    await tester.tap(find.text('Rings'));
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
-    expect(find.text('Поделиться снимком'), findsOneWidget);
+    expect(find.text('Share image'), findsOneWidget);
     expect(find.byType(ChoiceChip), findsNWidgets(4));
-    await tester.tap(find.byTooltip('Удалить серию'));
+    await tester.tap(find.byTooltip('Delete series'));
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
     expect(store.items, hasLength(1));
-    await tester.tap(find.text('Удалить'));
+    await tester.tap(find.text('Delete'));
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
     await tester.pumpAndSettle();
-    expect(find.text('Пока нет серий'), findsOneWidget);
+    expect(find.text('No series yet'), findsOneWidget);
     expect(store.items, isEmpty);
   });
 
@@ -185,11 +185,11 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Кольца'));
+    await tester.tap(find.text('Rings'));
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
-    expect(find.byTooltip('Удалить серию'), findsNothing);
-    final pending = find.widgetWithText(ChoiceChip, '№2  ·  ?');
+    expect(find.byTooltip('Delete series'), findsNothing);
+    final pending = find.widgetWithText(ChoiceChip, '#2  ·  ?');
     await tester.ensureVisible(pending);
     await tester.pump();
     await tester.tap(pending);

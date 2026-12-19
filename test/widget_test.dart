@@ -43,7 +43,11 @@ Future<_Memory> _demo(
   final store = _Memory();
   await t.pumpWidget(Unvindictive(store: store));
   await t.pumpAndSettle();
-  await _tap(t, find.text('Попробовать без камеры'));
+  expect(
+    Localizations.localeOf(t.element(find.text('New series'))).languageCode,
+    'en',
+  );
+  await _tap(t, find.text('Try without a camera'));
   return store;
 }
 
@@ -54,23 +58,23 @@ void main() {
       final store = await _demo(t);
       await _tap(t, find.byType(Board));
       expect(store.saved.values.single.total, 10);
-      await _tap(t, find.text('№1 · Р'));
+      await _tap(t, find.text('#1 · M'));
       await _tap(t, find.widgetWithText(ChoiceChip, '8'));
-      await _tap(t, find.text('Подтвердить'));
+      await _tap(t, find.text('Confirm'));
       expect(store.saved.values.single.total, 8);
-      await _tap(t, find.text('№1 · Р'));
-      await _tap(t, find.text('Перенести'));
+      await _tap(t, find.text('#1 · M'));
+      await _tap(t, find.text('Move'));
       final box = t.getRect(find.byType(Board));
       await t.tapAt(box.center + Offset(box.width * .23, 0));
       await t.pumpAndSettle();
       expect(store.saved.values.single.total, 6);
-      await _tap(t, find.byTooltip('Новая серия'));
-      await _tap(t, find.text('Начать заново'));
-      expect(find.text('№1 · Р'), findsNothing);
+      await _tap(t, find.byTooltip('New series'));
+      await _tap(t, find.text('Start over'));
+      expect(find.text('#1 · M'), findsNothing);
       expect(store.saved.values.single.total, 6);
-      await _tap(t, find.text('Завершить'));
-      await _tap(t, find.byTooltip('История'));
-      expect(find.textContaining('Демо'), findsOneWidget);
+      await _tap(t, find.text('Finish'));
+      await _tap(t, find.byTooltip('History'));
+      expect(find.textContaining('Demo'), findsOneWidget);
       expect(t.takeException(), isNull);
     },
   );
@@ -78,9 +82,9 @@ void main() {
     final store = await _demo(t, size: const Size(320, 568));
     store.broken = true;
     await _tap(t, find.byType(Board));
-    expect(find.textContaining('Ошибка сохранения'), findsOneWidget);
+    expect(find.textContaining('Could not save the series'), findsOneWidget);
     store.broken = false;
-    await _tap(t, find.text('Повторить сохранение'));
+    await _tap(t, find.text('Retry save'));
     expect(store.saved.values.single.total, 10);
     expect(t.takeException(), isNull);
   });
@@ -91,11 +95,11 @@ void main() {
     await t.pumpAndSettle();
     expect(store.saved.values.single.total, 20);
     expect(store.saved.values.single.shots.length, 2);
-    await _tap(t, find.text('№2 · Р'));
-    await _tap(t, find.text('Удалить'));
+    await _tap(t, find.text('#2 · M'));
+    await _tap(t, find.text('Delete'));
     expect(store.saved.values.single.total, 10);
-    await _tap(t, find.text('№1 · Р'));
-    await _tap(t, find.text('Удалить'));
+    await _tap(t, find.text('#1 · M'));
+    await _tap(t, find.text('Delete'));
     expect(store.saved, isEmpty);
   });
   testWidgets('Camera unavailable shows real error and offers return', (
@@ -114,9 +118,9 @@ void main() {
     );
     final store = _Memory();
     await t.pumpWidget(Unvindictive(store: store));
-    await _tap(t, find.text('Открыть камеру'));
-    expect(find.text('Повторить'), findsOneWidget);
-    await _tap(t, find.text('Вернуться'));
-    expect(find.text('Новая серия'), findsOneWidget);
+    await _tap(t, find.text('Open camera'));
+    expect(find.text('Retry'), findsOneWidget);
+    await _tap(t, find.text('Go back'));
+    expect(find.text('New series'), findsOneWidget);
   });
 }

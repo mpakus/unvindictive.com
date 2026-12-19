@@ -73,7 +73,7 @@ class Series {
 
   factory Series.fromJson(Map<String, dynamic> json) {
     if (json['version'] != 1) {
-      throw const FormatException('Неизвестная версия записи');
+      throw const FormatException('Unknown record version');
     }
     return Series(
       id: json['id'] as String,

@@ -159,14 +159,15 @@ void main() {
   ) async {
     TargetProfile? result;
     await open(tester, (profile) => result = profile);
-    await tap(tester, '4 центра');
+    await tap(tester, '4 centers');
     final fields = find.byType(TextFormField);
+    expect(find.text('4.5'), findsOneWidget);
     await tester.enterText(fields.first, '200,5');
     await tester.enterText(fields.last, '5.6');
     tester.view.viewInsets = const FakeViewPadding(bottom: 240);
     await tester.pumpAndSettle();
-    await tap(tester, 'Засчитывать касание');
-    await tap(tester, 'Применить');
+    await tap(tester, 'Count line touches');
+    await tap(tester, 'Apply');
     expect(result?.kind, TargetKind.multi);
     expect(result?.diameterMm, 200.5);
     expect(result?.holeMm, 5.6);
@@ -180,12 +181,12 @@ void main() {
       TargetProfile? result;
       await open(tester, (profile) => result = profile, scale: 1.4);
       await tester.enterText(find.byType(TextFormField).first, '0');
-      await tap(tester, 'Применить');
+      await tap(tester, 'Apply');
       expect(result, isNull);
-      expect(find.text('Введите число больше нуля'), findsOneWidget);
-      await tap(tester, 'Своя');
+      expect(find.text('Enter a positive number'), findsOneWidget);
+      await tap(tester, 'Custom');
       expect(find.byType(TextFormField), findsNothing);
-      await tap(tester, 'Применить');
+      await tap(tester, 'Apply');
       expect(result?.kind, TargetKind.free);
       expect(tester.takeException(), isNull);
     },

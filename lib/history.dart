@@ -48,7 +48,7 @@ class LocalHistory {
 
   Future<Uint8List> readFrame(String frame) async {
     if (!_validFrame.hasMatch(frame)) {
-      throw const FormatException('Неверный путь');
+      throw const FormatException('Invalid frame path');
     }
     return File('${(await _directory).path}/$frame').readAsBytes();
   }
@@ -77,7 +77,7 @@ class LocalHistory {
       try {
         final series = Series.fromJson(jsonDecode(await file.readAsString()));
         if ((await _folder(series.id)).path != folder.path) {
-          throw const FormatException('Неверный номер серии');
+          throw const FormatException('Invalid series ID');
         }
         result.add(series);
       } catch (_) {
@@ -102,7 +102,7 @@ const _warning = Color(0xFFFFC363);
 String _date(DateTime value) {
   final d = value.toLocal();
   String pad(int n) => n.toString().padLeft(2, '0');
-  return '${pad(d.day)}.${pad(d.month)}.${d.year}   ${pad(d.hour)}:${pad(d.minute)}';
+  return '${d.year}-${pad(d.month)}-${pad(d.day)}   ${pad(d.hour)}:${pad(d.minute)}';
 }
 
 String _score(Shot shot) => shot.pending ? '?' : shot.score?.toString() ?? '—';
@@ -142,10 +142,10 @@ Future<Uint8List> renderSeries(
   canvas.drawColor(_ink, BlendMode.src);
   final selected = shotIndex == null ? null : series.shots[shotIndex];
   final label = series.demo
-      ? 'ДЕМО'
+      ? 'DEMO'
       : crop == null
-      ? 'СХЕМА'
-      : 'ТРЕНИРОВКА';
+      ? 'DIAGRAM'
+      : 'PRACTICE';
   _text(
     canvas,
     'UNVINDICTIVE    /    $label',
@@ -174,15 +174,15 @@ Future<Uint8List> renderSeries(
   _mark(canvas, target, series, numbers);
   final pending = series.shots.where((s) => s.pending).length;
   final detail = selected == null
-      ? 'Отметок  ${series.shots.length}'
-      : 'Попадание  №${shotIndex! + 1}';
+      ? 'Hits  ${series.shots.length}'
+      : 'Hit  #${shotIndex! + 1}';
   final status = selected == null
-      ? (pending > 0 ? 'Без подтверждения  $pending' : 'Вся серия')
+      ? (pending > 0 ? 'Unconfirmed  $pending' : 'Full series')
       : selected.pending
-      ? 'Требует проверки'
+      ? 'Needs review'
       : selected.manual
-      ? 'Вручную'
-      : 'Камера';
+      ? 'Manual'
+      : 'Camera';
   _text(canvas, detail, const Offset(40, 1210), 40, Colors.white);
   _text(
     canvas,
@@ -193,7 +193,7 @@ Future<Uint8List> renderSeries(
   );
   _text(
     canvas,
-    'БАЛЛЫ',
+    'SCORE',
     const Offset(1040, 1198),
     23,
     _secondary,
@@ -213,7 +213,7 @@ Future<Uint8List> renderSeries(
     final image = await picture.toImage(width, height);
     try {
       final data = await image.toByteData(format: ui.ImageByteFormat.png);
-      if (data == null) throw StateError('Не удалось создать PNG');
+      if (data == null) throw StateError('Could not create PNG');
       return Uint8List.sublistView(data);
     } finally {
       image.dispose();
@@ -376,10 +376,10 @@ class _HistoryPageState extends State<HistoryPage> {
     final needsReview = item.shots.any((s) => s.pending);
     const caption = TextStyle(color: _secondary, fontSize: 12);
     final info = [
-      if (item.demo) 'Демо',
-      if (item.id == widget.activeSeriesId) 'Текущая',
-      'Отметок  ${item.shots.length}',
-      if (needsReview) 'Есть спорные',
+      if (item.demo) 'Demo',
+      if (item.id == widget.activeSeriesId) 'Current',
+      'Hits  ${item.shots.length}',
+      if (needsReview) 'Needs review',
     ].join(' · ');
     return InkWell(
       onTap: () => _open(item),
@@ -428,7 +428,7 @@ class _HistoryPageState extends State<HistoryPage> {
                     fontWeight: FontWeight.w700,
                   ),
                 ),
-                const Text('баллы', style: caption),
+                const Text('score', style: caption),
               ],
             ),
             const Icon(Icons.chevron_right_rounded, color: _secondary),
@@ -444,7 +444,7 @@ class _HistoryPageState extends State<HistoryPage> {
         child: TextButton.icon(
           onPressed: _reload,
           icon: const Icon(Icons.refresh_rounded),
-          label: const Text('Загрузить историю ещё раз'),
+          label: const Text('Reload history'),
         ),
       );
     }
@@ -462,12 +462,12 @@ class _HistoryPageState extends State<HistoryPage> {
               Icon(Icons.history_rounded, size: 54, color: _accent),
               SizedBox(height: 18),
               Text(
-                'Пока нет серий',
+                'No series yet',
                 style: TextStyle(fontSize: 21, fontWeight: FontWeight.w700),
               ),
               SizedBox(height: 8),
               Text(
-                'Здесь появятся результаты тренировок и снимки с отметками.',
+                'Your scores and marked images will appear here.',
                 style: TextStyle(color: _secondary),
                 textAlign: TextAlign.center,
               ),
@@ -482,7 +482,7 @@ class _HistoryPageState extends State<HistoryPage> {
           const Padding(
             padding: EdgeInsets.all(16),
             child: Text(
-              'Часть записей не удалось открыть. Файлы сохранены.',
+              'Some entries could not be opened. The files are still on this device.',
               style: TextStyle(color: _warning),
             ),
           ),
@@ -500,7 +500,7 @@ class _HistoryPageState extends State<HistoryPage> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('История')),
+    appBar: AppBar(title: const Text('History')),
     body: SafeArea(
       child: FutureBuilder<List<Series>>(future: _series, builder: _entries),
     ),
@@ -586,19 +586,19 @@ class _PreviewPageState extends State<_PreviewPage> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Удалить серию?'),
+        title: const Text('Delete this series?'),
         content: const Text(
-          'Все её снимки и отметки будут удалены с телефона.',
+          'This will delete all images and markers in this series from your phone.',
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('Отмена'),
+            child: const Text('Cancel'),
           ),
           TextButton(
             onPressed: () => Navigator.pop(ctx, true),
             child: const Text(
-              'Удалить',
+              'Delete',
               style: TextStyle(color: Color(0xFFFF8686)),
             ),
           ),
@@ -610,7 +610,7 @@ class _PreviewPageState extends State<_PreviewPage> {
       await widget.store.delete(widget.series);
       if (mounted) Navigator.of(context).pop(true);
     } catch (_) {
-      _error('Не удалось удалить серию');
+      _error('Could not delete the series');
     }
   }
 
@@ -632,7 +632,7 @@ class _PreviewPageState extends State<_PreviewPage> {
         ),
       );
     } catch (_) {
-      _error('Не удалось поделиться снимком. Попробуйте ещё раз.');
+      _error('Could not share the image. Try again.');
     } finally {
       if (mounted) setState(() => _sharing = false);
       try {
@@ -663,17 +663,17 @@ class _PreviewPageState extends State<_PreviewPage> {
       return Center(
         child: TextButton(
           onPressed: () => _select(_selected),
-          child: const Text('Создать снимок ещё раз'),
+          child: const Text('Recreate image'),
         ),
       );
     }
     if (png == null) {
       return const Center(child: CircularProgressIndicator());
     }
-    final image = Image.memory(png, semanticLabel: 'Мишень с отметками');
+    final image = Image.memory(png, semanticLabel: 'Target with hit markers');
     return Semantics(
       button: true,
-      label: 'Увеличить снимок',
+      label: 'Zoom in on the image',
       child: GestureDetector(
         onTap: () => showDialog<void>(
           context: context,
@@ -687,7 +687,7 @@ class _PreviewPageState extends State<_PreviewPage> {
                   Align(
                     alignment: Alignment.topRight,
                     child: IconButton.filledTonal(
-                      tooltip: 'Закрыть',
+                      tooltip: 'Close',
                       onPressed: () => Navigator.pop(ctx),
                       icon: const Icon(Icons.close_rounded),
                     ),
@@ -709,9 +709,9 @@ class _PreviewPageState extends State<_PreviewPage> {
     final choices = Wrap(
       spacing: 8,
       children: [
-        _choice('Вся серия', null),
+        _choice('Full series', null),
         for (final (i, shot) in widget.series.shots.indexed)
-          _choice('№${i + 1}  ·  ${_score(shot)}', i),
+          _choice('#${i + 1}  ·  ${_score(shot)}', i),
       ],
     );
     return Column(
@@ -743,7 +743,7 @@ class _PreviewPageState extends State<_PreviewPage> {
             child: Builder(
               builder: (button) => FilledButton.icon(
                 icon: const Icon(Icons.ios_share_rounded),
-                label: const Text('Поделиться снимком'),
+                label: const Text('Share image'),
                 onPressed: png == null || _sharing
                     ? null
                     : () => _share(button, png),
@@ -758,11 +758,11 @@ class _PreviewPageState extends State<_PreviewPage> {
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(
-      title: const Text('Снимки серии'),
+      title: const Text('Series images'),
       actions: [
         if (widget.allowDelete)
           IconButton(
-            tooltip: 'Удалить серию',
+            tooltip: 'Delete series',
             onPressed: _sharing ? null : _delete,
             icon: const Icon(Icons.delete_outline_rounded),
           ),

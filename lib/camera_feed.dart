@@ -50,12 +50,12 @@ class CameraFeed extends ChangeNotifier {
   bool get unstable => frame?.detection?.unstable ?? false;
   bool get available => !starting && image != null && error == null;
   String get lensName => lenses.isEmpty
-      ? 'Камера'
+      ? 'Camera'
       : switch (lenses[lens].lensType) {
-          CameraLensType.telephoto => 'Теле',
-          CameraLensType.wide => 'Основная',
-          CameraLensType.ultraWide => 'Сверхширокая',
-          _ => 'Камера ${lens + 1}',
+          CameraLensType.telephoto => 'Telephoto',
+          CameraLensType.wide => 'Wide',
+          CameraLensType.ultraWide => 'Ultra wide',
+          _ => 'Camera ${lens + 1}',
         };
 
   void _update() {
@@ -110,7 +110,7 @@ class CameraFeed extends ChangeNotifier {
           lens = math.max(0, wide);
         }
         if (lenses.isEmpty) {
-          error = 'Задняя камера недоступна. Можно попробовать деморежим.';
+          error = 'The rear camera is unavailable. Try demo mode instead.';
           return;
         }
         if (next) lens = (lens + 1) % lenses.length;
@@ -153,7 +153,8 @@ class CameraFeed extends ChangeNotifier {
                   !paused &&
                   !starting &&
                   _timer.elapsedMilliseconds - _last > 4500) {
-                error = 'Камера не передаёт кадры. Откройте её заново.';
+                error =
+                    'The camera stopped sending frames. Reopen it to continue.';
                 _update();
               }
             });
@@ -170,8 +171,8 @@ class CameraFeed extends ChangeNotifier {
         }
       } catch (e) {
         error = e is CameraException && e.code.contains('Access')
-            ? 'Разрешите доступ к камере в настройках телефона.'
-            : 'Не удалось запустить камеру. Закройте другие приложения с камерой и повторите.';
+            ? 'Allow camera access in your phone settings.'
+            : 'Could not start the camera. Close any other apps using it and try again.';
         debugPrint('Camera start: $e');
         await _release();
       } finally {
@@ -198,7 +199,7 @@ class CameraFeed extends ChangeNotifier {
     try {
       if (img.format.group != ImageFormatGroup.yuv420 &&
           img.format.group != ImageFormatGroup.nv21) {
-        error = 'Камера не поддерживает нужный формат изображения.';
+        error = 'This camera does not support the required image format.';
         _update();
         return;
       }
@@ -231,7 +232,7 @@ class CameraFeed extends ChangeNotifier {
       if (next.detection?.hits.isNotEmpty ?? false) await onHits(next);
     } catch (e) {
       if (!_closed && gen == _generation) {
-        error = 'Не удалось обработать кадр. Откройте камеру заново.';
+        error = 'Could not process the frame. Reopen the camera.';
         debugPrint('Image stream: $e');
         _update();
       }

@@ -11,20 +11,20 @@ const _muted = Color(0xFFBAC4CF);
 
 enum TargetKind {
   rings(
-    'Кольца',
-    'Совместите внешний круг с краями рамки. Десять колец одинаковой ширины дают от 1 до 10 баллов.',
+    'Rings',
+    'Fit the outer circle to the frame. The ten equal rings score from 1 at the edge to 10 in the center.',
   ),
   multi(
-    '4 центра',
-    'Совместите четыре круга с разметкой. У каждого центра десять равных колец. Укажите ширину всей рамки.',
+    '4 centers',
+    'Align all four circles with the guide. Each has ten equal rings. Enter the width of the entire frame.',
   ),
   zones(
-    'Зоны',
-    'Совместите восьмиугольники с разметкой. От центра к краю зоны дают 10, 7 и 4 балла. Укажите ширину всей рамки.',
+    'Zones',
+    'Align the octagons with the guide. The zones score 10, 7 and 4 from the center out. Enter the full frame width.',
   ),
   free(
-    'Своя мишень',
-    'Поместите мишень в рамку. Приложение отметит новые пробоины. Баллы можно ввести вручную.',
+    'Custom target',
+    'Fit the target inside the frame. The app marks new holes. Enter scores manually.',
   );
 
   const TargetKind(this.title, this.hint);
@@ -283,7 +283,7 @@ class _PickerState extends State<_Picker> {
   );
 
   static String _format(double d) =>
-      d.toString().replaceFirst(RegExp(r'\.0$'), '').replaceFirst('.', ',');
+      d.toString().replaceFirst(RegExp(r'\.0$'), '');
 
   static double? _parse(String text) {
     final value = double.tryParse(text.trim().replaceAll(',', '.'));
@@ -320,7 +320,7 @@ class _PickerState extends State<_Picker> {
       style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w600),
       decoration: InputDecoration(
         labelText: label,
-        suffixText: 'мм',
+        suffixText: 'mm',
         labelStyle: const TextStyle(color: _muted),
         suffixStyle: const TextStyle(color: _muted),
         errorMaxLines: 2,
@@ -337,9 +337,9 @@ class _PickerState extends State<_Picker> {
       ),
       validator: (text) {
         final n = _parse(text ?? '');
-        if (n == null) return 'Введите число больше нуля';
+        if (n == null) return 'Enter a positive number';
         if (hole && n >= (_parse(_diameter.text) ?? double.infinity)) {
-          return 'Укажите размер меньше мишени';
+          return 'Use a smaller value than the target size';
         }
         return null;
       },
@@ -383,7 +383,7 @@ class _PickerState extends State<_Picker> {
                       ),
                 const SizedBox(height: 8),
                 Text(
-                  kind == TargetKind.free ? 'Своя' : kind.title,
+                  kind == TargetKind.free ? 'Custom' : kind.title,
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     color: selected ? _accent : Colors.white,
@@ -418,7 +418,7 @@ class _PickerState extends State<_Picker> {
                   children: [
                     const Expanded(
                       child: Text(
-                        'Мишень и очки',
+                        'Target and scoring',
                         style: TextStyle(
                           color: Colors.white,
                           fontSize: 23,
@@ -427,7 +427,7 @@ class _PickerState extends State<_Picker> {
                       ),
                     ),
                     IconButton(
-                      tooltip: 'Закрыть',
+                      tooltip: 'Close',
                       color: _muted,
                       icon: const Icon(Icons.close),
                       onPressed: () => Navigator.pop(context),
@@ -474,13 +474,13 @@ class _PickerState extends State<_Picker> {
                             child: _input(
                               _diameter,
                               _kind == TargetKind.rings
-                                  ? 'Диаметр круга'
-                                  : 'Ширина рамки',
+                                  ? 'Ring diameter'
+                                  : 'Frame width',
                             ),
                           ),
                           SizedBox(
                             width: width,
-                            child: _input(_hole, 'Пробоина'),
+                            child: _input(_hole, 'Hole diameter'),
                           ),
                         ],
                       );
@@ -493,7 +493,7 @@ class _PickerState extends State<_Picker> {
                     activeTrackColor: _accent,
                     activeThumbColor: _navy,
                     title: const Text(
-                      'Засчитывать касание',
+                      'Count line touches',
                       style: TextStyle(
                         color: Colors.white,
                         fontWeight: FontWeight.w600,
@@ -501,8 +501,8 @@ class _PickerState extends State<_Picker> {
                     ),
                     subtitle: Text(
                       _edge
-                          ? 'При касании линии краем пробоины берём больший балл.'
-                          : 'Считаем по центру пробоины.',
+                          ? 'Award the higher score when the edge of the hole touches a line.'
+                          : 'Score by the center of the hole.',
                       style: const TextStyle(color: _muted),
                     ),
                     onChanged: (value) => setState(() => _edge = value),
@@ -520,7 +520,7 @@ class _PickerState extends State<_Picker> {
                     ),
                   ),
                   onPressed: _apply,
-                  child: const Text('Применить'),
+                  child: const Text('Apply'),
                 ),
               ],
             ),

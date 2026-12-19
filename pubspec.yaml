@@ -1,5 +1,5 @@
 name: unvindictive
-description: "Тренировочный журнал и распознавание попаданий на бумаге"
+description: "Training log and hit detection for paper targets"
 publish_to: none
 version: 0.1.0+1
 

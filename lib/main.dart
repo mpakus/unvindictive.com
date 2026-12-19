@@ -23,7 +23,7 @@ class Unvindictive extends StatelessWidget {
     debugShowCheckedModeBanner: false,
     title: 'Unvindictive',
     localizationsDelegates: GlobalMaterialLocalizations.delegates,
-    supportedLocales: const [Locale('ru')],
+    supportedLocales: const [Locale('en')],
     theme: ThemeData(
       useMaterial3: true,
       brightness: Brightness.dark,
@@ -119,7 +119,7 @@ class _HomeState extends State<Home> {
       title: const FittedBox(child: Logo()),
       actions: [
         IconButton(
-          tooltip: 'История',
+          tooltip: 'History',
           onPressed: () => Navigator.push(
             context,
             MaterialPageRoute<void>(builder: (_) => HistoryPage(store: store)),
@@ -152,7 +152,7 @@ class _HomeState extends State<Home> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     const Text(
-                      'Новая серия',
+                      'New series',
                       style: TextStyle(
                         fontSize: 32,
                         fontWeight: FontWeight.w700,
@@ -161,7 +161,7 @@ class _HomeState extends State<Home> {
                     ),
                     const SizedBox(height: 6),
                     const Text(
-                      'Бумажная мишень  ·  10 м',
+                      'Paper target  ·  10 m',
                       style: TextStyle(color: muted, fontSize: 16),
                     ),
                     const SizedBox(height: 18),
@@ -170,7 +170,7 @@ class _HomeState extends State<Home> {
                         dimension: preview,
                         child: Semantics(
                           button: true,
-                          label: 'Выбрать мишень',
+                          label: 'Choose a target',
                           child: GestureDetector(
                             onTap: _choose,
                             child: DecoratedBox(
@@ -202,11 +202,11 @@ class _HomeState extends State<Home> {
                           style: const TextStyle(fontWeight: FontWeight.w700),
                         ),
                         subtitle: Text(
-                          '${_mm(target.diameterMm)} мм  ·  ${target.kind == TargetKind.free
-                              ? 'Ручные баллы'
+                          '${_mm(target.diameterMm)} mm  ·  ${target.kind == TargetKind.free
+                              ? 'Manual scoring'
                               : target.edge
-                              ? 'По касанию'
-                              : 'По центру'}',
+                              ? 'Edge scoring'
+                              : 'Center scoring'}',
                           style: const TextStyle(color: muted),
                         ),
                         trailing: const Icon(Icons.chevron_right_rounded),
@@ -216,13 +216,13 @@ class _HomeState extends State<Home> {
                     FilledButton.icon(
                       onPressed: () => _start(false),
                       icon: const Icon(Icons.photo_camera_outlined),
-                      label: const Text('Открыть камеру'),
+                      label: const Text('Open camera'),
                     ),
                     const SizedBox(height: 6),
                     TextButton.icon(
                       onPressed: () => _start(true),
                       icon: const Icon(Icons.touch_app_outlined),
-                      label: const Text('Попробовать без камеры'),
+                      label: const Text('Try without a camera'),
                       style: TextButton.styleFrom(
                         foregroundColor: Colors.white,
                         minimumSize: const Size(0, 48),
@@ -238,5 +238,5 @@ class _HomeState extends State<Home> {
     ),
   );
   String _mm(double value) =>
-      value.toString().replaceFirst(RegExp(r'\.0$'), '').replaceAll('.', ',');
+      value.toString().replaceFirst(RegExp(r'\.0$'), '');
 }

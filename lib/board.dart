@@ -39,7 +39,9 @@ class Board extends StatelessWidget {
     builder: (context, c) {
       final side = c.maxWidth;
       return Semantics(
-        label: setup ? 'Настройка рамки' : 'Мишень, отметок: ${shots.length}',
+        label: setup
+            ? 'Adjust target frame'
+            : 'Hits on target, ${shots.length}',
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onPanUpdate: onMove == null ? null : (d) => onMove!(d.delta / side),
@@ -263,14 +265,14 @@ class _ShotEditorState extends State<ShotEditor> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            'Попадание №${widget.number}',
+            'Hit #${widget.number}',
             style: Theme.of(context).textTheme.headlineSmall,
           ),
           const SizedBox(height: 6),
           Text(
             widget.shot.pending
-                ? 'Проверьте положение и балл.'
-                : 'Изменить балл или положение отметки',
+                ? 'Check the location and score.'
+                : 'Change the score or move the marker',
             style: const TextStyle(color: muted),
           ),
           const SizedBox(height: 12),
@@ -280,7 +282,7 @@ class _ShotEditorState extends State<ShotEditor> {
             children: [
               for (final n in <int?>[10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0, null])
                 ChoiceChip(
-                  label: Text(n?.toString() ?? 'Без балла'),
+                  label: Text(n?.toString() ?? 'No score'),
                   showCheckmark: false,
                   selected: n == score,
                   labelStyle: TextStyle(
@@ -295,7 +297,7 @@ class _ShotEditorState extends State<ShotEditor> {
           const SizedBox(height: 18),
           FilledButton(
             onPressed: () => Navigator.pop(context, score ?? -1),
-            child: const Text('Подтвердить'),
+            child: const Text('Confirm'),
           ),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -303,12 +305,12 @@ class _ShotEditorState extends State<ShotEditor> {
               TextButton.icon(
                 onPressed: () => Navigator.pop(context, -2),
                 icon: const Icon(Icons.open_with),
-                label: const Text('Перенести'),
+                label: const Text('Move'),
               ),
               TextButton.icon(
                 onPressed: () => Navigator.pop(context, -3),
                 icon: const Icon(Icons.delete_outline),
-                label: const Text('Удалить'),
+                label: const Text('Delete'),
                 style: TextButton.styleFrom(
                   foregroundColor: const Color(0xffffa797),
                 ),

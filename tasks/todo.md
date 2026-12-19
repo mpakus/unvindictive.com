@@ -1,206 +1,206 @@
-# Задачи для первой версии и видеоповтора
+# Tasks for the first release and video replay
 
-[План и условия испытаний](plan.md) · [Контрольные листы A4](../output/pdf/camera-test-10m.pdf)
+[Plan and test conditions](plan.md) · [A4 camera test sheets](../output/pdf/camera-test-10m.pdf)
 
-Задачи идут в порядке зависимостей. Пути обозначают предлагаемые места в будущем проекте. S означает 1–2 файла, M означает 3–5 файлов. Для каждой платформы хранить результат проверки отдельно. Исходные материалы с тренировок оставлять в локальном хранилище, для автотестов использовать обезличенные фрагменты.
+Tasks follow dependency order. Paths show proposed locations in the planned architecture. S covers 1–2 files and M covers 3–5. Record results separately for each platform. Keep original training footage in local storage and use anonymized crops in automated tests. See the [README](../README.md) for the current beta.
 
-## Этап 1. Что видно с 10 м
+## Phase 1. What the camera can see at 10 m
 
-### 01. Измерить масштаб на двух телефонах
-S · Начальная задача · `docs/optics.md`
+### 01. Measure image scale on two phones
+S · No dependencies · `docs/optics.md`
 
-- [ ] Для контрольной пары A4 записаны телефон, объектив, разрешение, освещение, размер отрезка 100 мм в пикселях и различимость всех трёх диаметров на трёх фонах.
-- [ ] Проверить линейкой распечатку и сравнить оригиналы кадров с 10 м при двух уровнях освещения.
+- [ ] For the A4 reference pair, record the phone, lens, resolution, lighting, length of the 100 mm line in pixels and visibility of all three dot sizes on all three backgrounds.
+- [ ] Verify the printout with a ruler. Compare the original frames captured at 10 m under two lighting conditions.
 
-### 02. Получить исходные кадры iOS
-M · После 01 · `experiments/ios/Capture/`
+### 02. Capture source frames on iOS
+M · After 01 · `experiments/ios/Capture/`
 
-- [ ] Тестовый экран AVFoundation позволяет выбрать доступную камеру, навести резкость и сохранить фрагмент с размерами кадра и временем.
-- [ ] На iPhone сравнить фактический размер меток и резкость с записью из задачи 01. Задокументировать выбранный режим.
+- [ ] The AVFoundation test screen lets the user select an available camera, focus and save a crop along with the frame dimensions and timestamp.
+- [ ] On an iPhone, compare actual dot size and sharpness with the recording from task 01. Document the chosen mode.
 
-### 03. Получить исходные кадры Android
-M · После 01 · `experiments/android/capture/`
+### 03. Capture source frames on Android
+M · After 01 · `experiments/android/capture/`
 
-- [ ] CameraX выдаёт изображение для анализа вместе с предпросмотром. Записаны фактический размер, поворот, область обрезки и доступный диапазон увеличения.
-- [ ] На Android сравнить сохранённый фрагмент с задачей 01 и проверить, что буферы освобождаются даже при пропуске кадров.
+- [ ] CameraX provides analysis frames alongside the preview. Record the actual resolution, rotation, crop region and available zoom range.
+- [ ] On Android, compare the saved crop with task 01. Verify that the app releases buffers even when skipping frames.
 
-**Контрольная точка A**
-- [ ] Для каждой ОС есть образец из потока анализа и измеренный масштаб. Для неподходящих устройств записано, какой размер меток теряется.
+**Checkpoint A**
+- [ ] Each platform has a sample from the analysis stream and a measured scale. For devices that fall short, record which dot sizes disappear.
 
-### 04. Подготовить размеченные серии
-S · После 02, 03 · `experiments/manifest.csv`, `docs/annotation.md`
+### 04. Prepare annotated series
+S · After 02, 03 · `experiments/manifest.csv`, `docs/annotation.md`
 
-- [ ] Для каждой перспективной конфигурации есть записи для настройки, а также отдельные контрольные серии с 30 видимыми пробоинами и 10 минутами без изменений. Размечены сложные примеры, время, координаты, баллы и видимость.
-- [ ] Сверить список с фото листов и журналом. Отложить целые независимые серии для контрольного прогона.
+- [ ] For each promising configuration, collect tuning recordings and separate test series with 30 visible holes and 10 minutes without changes. Annotate difficult cases, time, coordinates, scores and visibility.
+- [ ] Check annotations against photos of the sheets and the shot log. Reserve complete, independent series for evaluation.
 
-### 05. Получить первые автоматические отметки
-M · После 04 · `experiments/replay.py`, `experiments/align.py`, `experiments/detect.py`
+### 05. Produce the first automatic markers
+M · After 04 · `experiments/replay.py`, `experiments/align.py`, `experiments/detect.py`
 
-- [ ] На записи с вручную указанными углами Python и OpenCV показывают выровненные кадры, устойчивые изменения, координаты и время.
-- [ ] Повторить на светлой и тёмной части листа. Проверить, что неподвижный след учитывается один раз.
+- [ ] With the four corners marked manually in a recording, Python and OpenCV show aligned frames, persistent changes, coordinates and timestamps.
+- [ ] Repeat on light and dark parts of the sheet. Confirm that a stationary mark counts only once.
 
-### 06. Решить, какие режимы поддерживать
-S · После 05 · `experiments/evaluate.py`, `docs/pilot.md`
+### 06. Choose supported modes
+S · After 05 · `experiments/evaluate.py`, `docs/pilot.md`
 
-- [ ] По каждой конфигурации есть число найденных, пропущенных, повторных и ложных отметок, ошибка центра и примеры сбоев.
-- [ ] На отдельной записи проверить ориентир в 27 из 30, не более одной лишней отметки за серию и ноль ложных начислений за 10 минут паузы. При провале повторить тест с другой оптикой или оценить ручной режим.
+- [ ] For each configuration, report detected, missed, duplicate and false markers, center error and examples of failures.
+- [ ] On a separate recording, check for at least 27 of 30 hits, no more than one extra marker in the series and zero false scores in a 10-minute pause. If a configuration fails, retest with different optics or assess manual mode.
 
-**Контрольная точка B**
-- [ ] Для перехода к автоматическому подсчёту на обеих ОС продемонстрировать хотя бы по одной прошедшей конфигурации. Представить результаты и уточнённую оценку объёма работ.
+**Checkpoint B**
+- [ ] Before proceeding with automatic scoring on both platforms, demonstrate at least one passing configuration per platform. Present the results and revise the work estimate.
 
-## Этап 2. Детектор и шаблоны
+## Phase 2. Detector and templates
 
-### 07. Описать форматы мишеней
-M · После 06 · `assets/targets/`, `lib/targets/profile.dart`, `test/profile_test.dart`
+### 07. Define target formats
+M · After 06 · `assets/targets/`, `lib/targets/profile.dart`, `test/profile_test.dart`
 
-- [ ] Три проверенных образца описаны в JSON с версией, физическим размером, опорными точками, зонами и правилами. У свободного режима есть относительные координаты.
-- [ ] Проверить загрузку каждого формата, отказ при противоречивых размерах и отсутствие автоматических очков у неизвестного листа.
+- [ ] Describe three verified samples in JSON with a version, physical dimensions, reference points, zones and rules. Use relative coordinates in custom mode.
+- [ ] Test loading each format, rejecting conflicting dimensions and withholding automatic scores for an unknown layout.
 
-### 08. Перенести выравнивание в C++
-M · После 05, 07 · `native/vision/geometry.*`, `native/tests/geometry_test.cpp`
+### 08. Port alignment to C++
+M · After 05, 07 · `native/vision/geometry.*`, `native/tests/geometry_test.cpp`
 
-- [ ] Входные углы и размер задают прямое и обратное преобразования между изображением и листом. Потеря опорных точек обнаруживается.
-- [ ] На синтетических наклонах и реальных примерах сравнить результат с прототипом. Проверить, что ошибка обратного преобразования на точных данных меньше одного пикселя.
+- [ ] Given the corners and size, map points from the image to the sheet and back. Detect missing reference points.
+- [ ] Compare synthetic tilts and real samples with the prototype. With exact inputs, verify a round-trip error of less than one pixel.
 
-### 09. Перенести определение новых следов
-M · После 08 · `native/vision/detector.*`, `native/tests/replay_test.cpp`
+### 09. Port detection of new marks
+M · After 08 · `native/vision/detector.*`, `native/tests/replay_test.cpp`
 
-- [ ] Детектор получает яркостный канал с учётом шага строк, возвращает координаты, время, оценку ошибки и признак сомнения. Принятый след становится частью опорного кадра.
-- [ ] Прогнать набор из 06 на C++ и Python. Объяснить расхождения, сверить пропуски и дубликаты. Проверить две близкие отметки и две перемены в одном интервале.
+- [ ] The detector reads the luminance plane using its row stride. It returns coordinates, time, an error estimate and a review flag. An accepted mark becomes part of the reference image.
+- [ ] Replay the task 06 dataset in C++ and Python. Explain differences and compare missed and duplicate hits. Test two nearby marks and two changes in one interval.
 
-**Контрольная точка C**
-- [ ] Прогоны C++ воспроизводимы. Результат на контрольных записях не ухудшился относительно прототипа. Сохранены примеры расхождений.
+**Checkpoint C**
+- [ ] C++ results are reproducible. Performance on the control recordings matches or exceeds the prototype. Save examples of differences.
 
-### 10. Реализовать счёт по кругам
-M · После 07 · `lib/scoring/rings.dart`, `lib/scoring/result.dart`, `test/rings_test.dart`
+### 10. Score circular targets
+M · After 07 · `lib/scoring/rings.dart`, `lib/scoring/result.dart`, `test/rings_test.dart`
 
-- [ ] Для одного и нескольких центров учтены цена кольца, диаметр, способ касания и неопределённость у границы.
-- [ ] В тестах проверить центр, ровное касание, обе стороны линии, точку между центрами и выход за зачётное поле.
+- [ ] For single and multiple centers, account for ring value, hole diameter, line-touch rules and uncertainty at the boundary.
+- [ ] Test the center, exact contact, both sides of a line, a point between centers and a hit outside the scoring area.
 
-### 11. Добавить фигурные зоны и свободный лист
-S · После 10 · `lib/scoring/zones.dart`, `test/zones_test.dart`
+### 11. Add shaped zones and custom sheets
+S · After 10 · `lib/scoring/zones.dart`, `test/zones_test.dart`
 
-- [ ] Контуры поддерживают заданные баллы и приоритеты. Для неизвестной разметки доступен счётчик и ручной ввод.
-- [ ] Проверить пересечение зон, вершину, касание края, ручной ввод и отличие нуля от ещё не выставленного балла.
+- [ ] Contours support assigned scores and priorities. Unknown layouts allow hit counting and manual entry.
+- [ ] Check overlapping zones, a vertex, edge contact, manual entry and the difference between zero and an unassigned score.
 
-### 12. Защитить счёт от помех
-M · После 09 · `native/vision/quality.*`, `native/tests/quality_test.cpp`
+### 12. Protect scores from visual disturbances
+M · After 09 · `native/vision/quality.*`, `native/tests/quality_test.cpp`
 
-- [ ] Потеря резкости, сильный сдвиг и перекрытие листа переводят наблюдение на паузу. Спорные изменения сохраняются для просмотра.
-- [ ] На записях с тенью, сдвигом и колебанием листа убедиться, что сумма не растёт, а пропущенный интервал виден пользователю.
+- [ ] Loss of focus, large shifts and obstructions pause detection. Retain uncertain changes for review.
+- [ ] Use recordings with shadows, movement and paper vibration. Verify that the total stays unchanged and the user can see the gap in tracking.
 
-**Контрольная точка D**
-- [ ] Тесты геометрии и счёта проходят. Проверяющий может по каждому образцу вручную воспроизвести решение о начислении или подтверждении.
+**Checkpoint D**
+- [ ] Geometry and scoring tests pass. A reviewer can reproduce the scoring or review decision for each sample by hand.
 
-## Этап 3. Серия на телефоне
+## Phase 3. Run a series on the phone
 
-### 13. Подключить Flutter к камере
-M · После 09, 12 · `pigeons/camera.dart`, `lib/capture/`, `test/camera_test.dart`
+### 13. Connect Flutter to the camera
+M · After 09, 12 · `pigeons/camera.dart`, `lib/capture/`, `test/camera_test.dart`
 
-- [ ] Согласованы команды начала, паузы и сброса, состояния качества, идентификаторы серии и события, время, положение, погрешность и путь к кадру.
-- [ ] На тестовом источнике проверить повторную доставку и событие от старой серии. Видеобуферы не проходят через Dart.
+- [ ] Define start, pause and reset commands, image quality states, series and event IDs, time, position, error estimate and frame path.
+- [ ] Use a test source to simulate duplicate delivery and a delayed event from an earlier series. Keep video buffers in the native layer for this integration.
 
-### 14. Запустить детектор на iOS
-M · После 02, 13 · `ios/Runner/Capture/`, `ios/Runner/VisionBridge.mm`
+### 14. Run the detector on iOS
+M · After 02, 13 · `ios/Runner/Capture/`, `ios/Runner/VisionBridge.mm`
 
-- [ ] Нативный предпросмотр и поток AVFoundation работают с C++ вне потока интерфейса. Разрешение камеры запрашивается по действию пользователя.
-- [ ] На iPhone проверить попадание, отказ в доступе, возврат из фона и повторный запуск без задвоения событий.
+- [ ] The native preview and AVFoundation stream work with C++ off the UI thread. Request camera access when the user opens the camera.
+- [ ] On an iPhone, test a hit, denied access, return from the background and a restart without duplicate events.
 
-### 15. Запустить детектор на Android
-M · После 03, 13 · `android/app/src/main/kotlin/`, `android/app/src/main/cpp/`
+### 15. Run the detector on Android
+M · After 03, 13 · `android/app/src/main/kotlin/`, `android/app/src/main/cpp/`
 
-- [ ] Предпросмотр и анализ CameraX вызывают детектор через JNI. Если анализ отстаёт, устаревшие кадры пропускаются.
-- [ ] На Android проверить поворот, отказ в доступе, возврат из фона, повторный запуск и работу при медленной обработке.
+- [ ] The CameraX preview and analysis pipeline calls the detector through JNI. Drop stale frames when analysis falls behind.
+- [ ] On Android, test rotation, denied access, return from the background, restart and slow processing.
 
-**Контрольная точка E**
-- [ ] Приложение собирается на обеих ОС. Реальный кадр с каждой камеры порождает одно и то же по смыслу событие. Проверка проведена на устройствах.
+**Checkpoint E**
+- [ ] The app builds on both platforms. A real frame from each camera produces an equivalent event. Verify this on physical devices.
 
-### 16. Настроить лист перед стартом
-M · После 07, 14, 15 · `lib/setup/`, `native/vision/locate.*`
+### 16. Align the sheet before starting
+M · After 07, 14, 15 · `lib/setup/`, `native/vision/locate.*`
 
-- [ ] Для выбранного шаблона автоматически найдены границы, подбираются фокус и увеличение с полями. Доступны ручная настройка четырёх углов и понятная причина низкого качества.
-- [ ] Проверить три шаблона, неизвестный лист, обрезанный угол и недоступный телеобъектив на обоих телефонах.
+- [ ] Find the selected template boundaries automatically and adjust focus and zoom with a margin. Offer manual four-corner alignment and explain poor image quality.
+- [ ] Test three templates, an unknown sheet, a cropped corner and an unavailable telephoto lens on both phones.
 
-### 17. Показать попадание и сумму
-M · После 10, 11, 16 · `lib/session/live_view.dart`, `lib/session/overlay.dart`, `lib/session/series.dart`, `test/series_test.dart`
+### 17. Display hits and scores
+M · After 10, 11, 16 · `lib/session/live_view.dart`, `lib/session/overlay.dart`, `lib/session/series.dart`, `test/series_test.dart`
 
-- [ ] Номер, последняя отметка, подтверждённая сумма и очередь спорных событий видны отдельно. Координаты учитывают обрезку, масштаб и поворот.
-- [ ] Воспроизвести размеченную серию на двух экранах разной формы. Сравнить координаты на кадре и превью, измерить задержку.
+- [ ] Show the hit number, latest marker, confirmed total and review queue separately. Account for cropping, scaling and rotation when mapping coordinates.
+- [ ] Replay an annotated series on two screens with different aspect ratios. Compare frame and preview positions and measure latency.
 
-### 18. Дать исправить результат
-M · После 17 · `lib/session/review.dart`, `lib/session/edits.dart`, `test/edits_test.dart`
+### 18. Allow corrections
+M · After 17 · `lib/session/review.dart`, `lib/session/edits.dart`, `test/edits_test.dart`
 
-- [ ] Можно сравнить фрагменты до и после, подтвердить, добавить, перенести или отменить отметку. Сумма пересчитывается один раз, ручные изменения обозначены.
-- [ ] Проверить спорное касание, полное наложение без видимого изменения и ручное исправление. Отменённая отметка не появляется автоматически снова.
+- [ ] Let the shooter compare before and after crops, confirm, add, move or remove a marker. Recalculate the total once per edit and identify manual changes.
+- [ ] Check a disputed line touch, a complete overlap with no visible change and a manual correction. A removed marker must stay removed.
 
-**Контрольная точка F**
-- [ ] На iPhone и Android пройти настройку и серию с новым следом, паузой, исправлением и правильной суммой без интернета.
+**Checkpoint F**
+- [ ] On iPhone and Android, complete setup and an offline series with a new mark, a pause, a correction and the correct total.
 
-## Этап 4. Сохранение и отправка
+## Phase 4. Saving and sharing
 
-### 19. Сохранить серию на устройстве
-M · После 18 · `lib/history/store.dart`, `lib/history/files.dart`, `lib/history/list.dart`, `test/store_test.dart`
+### 19. Save a series on the device
+M · After 18 · `lib/history/store.dart`, `lib/history/files.dart`, `lib/history/list.dart`, `test/store_test.dart`
 
-- [ ] SQLite хранит серию, версию шаблона, исходные события, правки и ссылки на файлы. При недостатке места приложение сообщает, что удалось сохранить.
-- [ ] После принудительного закрытия открыть серию и сверить сумму. Проверить нехватку места и отдельное подтверждение удаления серии с файлами.
+- [ ] Store the series, template version, original events, edits and file references in SQLite. When storage is low, explain what was saved.
+- [ ] Reopen a series after force-closing the app and verify the total. Test low storage and separate confirmation before deleting a series and its files.
 
-### 20. Начать новую серию
-M · После 19 · `lib/session/reset.dart`, `lib/session/series.dart`, `test/reset_test.dart`
+### 20. Start a new series
+M · After 19 · `lib/session/reset.dart`, `lib/session/series.dart`, `test/reset_test.dart`
 
-- [ ] Сброс сохраняет историю, очищает активный счёт и заново фиксирует состояние прежней бумаги. Замена листа запускает калибровку.
-- [ ] На одном листе провести две серии и сменить шаблон для третьей. Старые пробоины и запоздавшие события не попадают в новую серию.
+- [ ] Reset preserves history, clears the active score and captures a fresh reference of the same paper. Replacing the sheet starts calibration.
+- [ ] Run two series on one sheet and switch templates for the third. Keep old holes and delayed events out of the new series.
 
-### 21. Поделиться снимком
-M · После 19 · `lib/export/image.dart`, `lib/export/share.dart`, `test/image_test.dart`
+### 21. Share a snapshot
+M · After 19 · `lib/export/image.dart`, `lib/export/share.dart`, `test/image_test.dart`
 
-- [ ] Можно выбрать отдельное попадание или всю серию. На изображении видны номера и согласованная сумма. Вне кадра остаются элементы управления и окружение листа.
-- [ ] После правки открыть экспорт на обеих ОС, проверить позицию меток, отсутствие геоданных, системное меню и отмену отправки без публикации.
+- [ ] Offer individual hits and the full series. Show marker numbers and the correct score. Exclude controls and the surroundings of the sheet.
+- [ ] After an edit, open the export on both platforms. Verify marker positions, absence of location metadata, the system share sheet and cancellation without publishing.
 
-**Контрольная точка G**
-- [ ] На обеих ОС пройти полный сценарий со сбросом, перезапуском, открытием прошлой серии и сохранением размеченного изображения.
+**Checkpoint G**
+- [ ] On both platforms, complete a session, reset, restart, reopen an earlier series and save a marked image.
 
-## Этап 5. Проверка и закрытая бета
+## Phase 5. Validation and closed beta
 
-### 22. Провести независимую проверку точности
-S · После 20, 21 · `experiments/evaluate.py`, `docs/validation.md`
+### 22. Evaluate accuracy independently
+S · After 20, 21 · `experiments/evaluate.py`, `docs/validation.md`
 
-- [ ] Для каждого заявленного сочетания условий проверены 100 видимых отдельных пробоин и сложные случаи. Есть сопоставление с журналом выстрелов, фото и ручным счётом.
-- [ ] Вывести метрики из плана отдельно по условиям, включая задержку, долю ручной проверки, невидимые попадания, повторы и неверные баллы. Сохранить причины каждого провала.
+- [ ] For every claimed combination of conditions, test 100 distinct visible holes plus difficult cases. Compare with the shot log, photos and manual scores.
+- [ ] Report the plan metrics by condition, including latency, review rate, invisible hits, duplicates and incorrect scores. Record the cause of each failure.
 
-### 23. Проверить непрерывную работу
-S · После 20, 21 · `docs/device-matrix.md`, `integration_test/session_test.dart`
+### 23. Check sustained operation
+S · After 20, 21 · `docs/device-matrix.md`, `integration_test/session_test.dart`
 
-- [ ] Задокументированы модель, ОС, объектив, режим, доступное разрешение, нагрев, расход батареи и памяти, поведение при прерывании.
-- [ ] Проверить 30 минут работы и отдельную запись без новых пробоин. Повторить после смены освещения. Ограничить неподтверждённые режимы.
+- [ ] Document the model, OS, lens, mode, actual resolution, heat, battery and memory use, and behavior during interruptions.
+- [ ] Test a 30-minute session and a separate recording with no new holes. Repeat after changing the lighting. Limit modes that have yet to pass validation.
 
-### 24. Подготовить сборки для тестировщиков
-M · После 22, 23 · `ios/Runner/Info.plist`, `android/app/src/main/AndroidManifest.xml`, `docs/beta.md`
+### 24. Prepare tester builds
+M · After 22, 23 · `ios/Runner/Info.plist`, `android/app/src/main/AndroidManifest.xml`, `docs/beta.md`
 
-- [ ] Готовы сборки для TestFlight и внутреннего тестирования Google Play, описание доступа к камере, список поддерживаемых режимов и инструкция обратной связи.
-- [ ] На чистых установках проверить настройки доступа, первую тренировку, экспорт и удаление. Сверить заявленную обработку данных с поведением приложения.
+- [ ] Prepare builds for TestFlight and Google Play internal testing, a camera permission explanation, supported modes and feedback instructions.
+- [ ] On clean installations, check permissions, the first session, export and deletion. Compare the data handling disclosures with actual behavior.
 
-**Контрольная точка H**
-- [ ] Сверить фактические результаты с целями пилота. Показать ограничения тестировщикам и отметить, какие сочетания доступны только с ручным подтверждением.
+**Checkpoint H**
+- [ ] Compare measured results with pilot targets. Show testers the limits and identify configurations where manual confirmation is required.
 
-## Этап 6. Видео после проверки базовой версии
+## Phase 6. Video after validating the base version
 
-### 25. Сохранить интервал вокруг события на iOS
-M · После 24 · `ios/Runner/Replay/`
+### 25. Save the event window on iOS
+M · After 24 · `ios/Runner/Replay/`
 
-- [ ] В памяти хранится ограниченный объём кодированных кадров с отметками времени. Клип захватывает до 2 секунд перед изменением и 3 после, учитывает ключевые кадры.
-- [ ] На устройстве проверить попадание сразу после старта, два соседних события, остановку в середине клипа и отказ при нехватке места.
+- [ ] Keep a bounded buffer of encoded frames and timestamps in memory. Capture up to two seconds before the change and three seconds after it, accounting for keyframes.
+- [ ] On a device, test a hit immediately after starting, two adjacent events, stopping midway through a clip and low storage.
 
-### 26. Сохранить интервал вокруг события на Android
-M · После 24 · `android/app/src/main/kotlin/replay/`
+### 26. Save the event window on Android
+M · After 24 · `android/app/src/main/kotlin/replay/`
 
-- [ ] Кодирование даёт воспроизводимый MP4 с тем же временным окном. При ухудшении потока анализа запись отключается с предупреждением.
-- [ ] Повторить сценарии из 25 на Android. Сравнить размеры буферов и результаты распознавания с включённым и выключенным видео.
+- [ ] Encode a playable MP4 with the same time window. Disable recording and warn the user if it degrades the analysis stream.
+- [ ] Repeat the scenarios from task 25 on Android. Compare buffer sizes and detection results with video on and off.
 
-### 27. Наложить отметки и отправить ролик
-M · После 25, 26 · `lib/export/video.dart`, `ios/Runner/Replay/Export.swift`, `android/app/src/main/kotlin/replay/Export.kt`, `integration_test/video_test.dart`
+### 27. Overlay markers and share the clip
+M · After 25, 26 · `lib/export/video.dart`, `ios/Runner/Replay/Export.swift`, `android/app/src/main/kotlin/replay/Export.kt`, `integration_test/video_test.dart`
 
-- [ ] Экспорт создаёт короткий MP4 без звука с учётом ручных правок. Отметка появляется с первого изменения и следует за листом в кадре. Видео можно просмотреть и передать через системное меню.
-- [ ] Сравнить время события и первый кадр с меткой, проверить обрезку, поворот, несколько событий и очистку временных файлов. Повторить проверки из 22–23 с видео.
+- [ ] Export a short silent MP4 that reflects manual corrections. The marker appears at the first visible change and follows the sheet. Let the user preview the video and open the system share sheet.
+- [ ] Compare the event time with the first marked frame. Check cropping, rotation, multiple events and temporary file cleanup. Repeat tasks 22–23 with video enabled.
 
-**Контрольная точка I**
-- [ ] На каждой поддерживаемой конфигурации ролик открывается, счёт совпадает со снимком и базовые цели качества сохраняются. На остальных конфигурациях остаётся экспорт изображения.
+**Checkpoint I**
+- [ ] On every supported configuration the clip plays, its score matches the snapshot and the original quality targets still hold. Keep image export available on other configurations.

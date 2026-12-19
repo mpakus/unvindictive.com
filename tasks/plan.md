@@ -1,125 +1,131 @@
-# Подсчёт попаданий с телефона на дистанции 10 м
+# Scoring paper targets with a phone at 10 m
 
-План разработки для Android и iOS · [Задачи и критерии приёмки](todo.md) · [Проверка камеры на бумаге A4](../output/pdf/camera-test-10m.pdf)
+Android and iOS development plan · [Tasks and acceptance criteria](todo.md) · [A4 camera test](../output/pdf/camera-test-10m.pdf)
 
-## Что получит спортсмен
+This document describes the proposed design and field trials. The [local beta README](../README.md) documents the current Flutter implementation, its Dart detector, local files and test results. The estimates and thresholds below are planning targets.
 
-Телефон закреплён рядом со спортсменом, в 10 м от мишени. Спортсмен выбирает тип мишени, направляет камеру на лист и запускает серию. Приложение находит лист, подбирает увеличение, фокусируется и оценивает качество изображения. После каждого различимого попадания оно сохраняет кадр, ставит номер у пробоины и обновляет счёт. Спорные результаты можно исправить. В конце серии доступны снимок со всеми отметками, история и кнопка «Поделиться».
+## The training experience
 
-**Первая цель** — выяснить, на каких телефонах и бумажных мишенях это действительно работает с 10 м. Предлагаю начать с одного телефона на штативе, одного неподвижного листа в кадре и нескольких вариантов разметки. Все вычисления выполняются на устройстве. Диаметр пробоины, конкретные макеты и правила подсчёта пока открыты. Электронные и металлические мишени требуют отдельной проверки, поскольку след попадания может исчезать.
+The shooter mounts a phone 10 m from the target, selects the target type, points the camera at the sheet and starts a series. The app locates the sheet, adjusts the zoom, focuses and checks image quality. For each visible hit it saves a frame, numbers the hole and updates the score. The shooter can correct uncertain results. At the end of the series, the app offers an image with all the markers, a history view and a Share action.
 
-## 1. Сначала проверить оптику
+**First objective.** Establish which phones and paper targets work at 10 m. Start with one phone on a tripod, one stationary sheet in view and several printed layouts. Process everything on the device. Confirm the actual hole diameters, layouts and scoring rules with samples. Electronic and metal targets need separate testing because the visible trace may disappear.
 
-Увеличить мишень на экране легко. Для подсчёта важно, сколько деталей исходного изображения приходится на пробоину. При сильном увеличении камера может растягивать вырезанный участок. [Apple описывает этот предел для каждого видеоформата](https://developer.apple.com/documentation/avfoundation/avcapturedevice/format/videozoomfactorupscalethreshold). На Android нужно проверить [фактические размеры потоков при совместной работе камеры и анализа](https://developer.android.com/media/camera/camerax/architecture).
+## 1. Check the optics first
 
-### Сколько пикселей останется
+A large preview can hide a lack of detail in the camera feed. At high zoom, the camera may enlarge a cropped image. [Apple documents the upscaling threshold for each video format](https://developer.apple.com/documentation/avfoundation/avcapturedevice/format/videozoomfactorupscalethreshold). On Android, check [the actual stream sizes available when preview and analysis run together](https://developer.android.com/media/camera/camerax/architecture).
 
-Пусть известна ширина участка стены, который попадает в кадр на уровне мишени. Тогда приблизительный диаметр метки в пикселях равен ширине кадра в пикселях, умноженной на диаметр метки и делённой на ширину участка. Обе длины берутся в одних единицах. Это геометрическая оценка до дополнительного цифрового увеличения. [Связь поля зрения и фокусного расстояния](https://www.edmundoptics.com/knowledge-center/application-notes/imaging/understanding-focal-length-and-field-of-view/).
+### Estimate how many pixels span a hole
 
-| Поле по ширине на 10 м | Ширина кадра | 4,5 мм | 5,6 мм | 9 мм |
+Measure the width of the scene at the plane of the target. Use the same physical units for the hole diameter and the scene width.
+
+**Estimated hole diameter in pixels = frame width in pixels × hole diameter ÷ scene width.**
+
+This estimates the geometry before any additional digital enlargement. See [how field of view relates to focal length](https://www.edmundoptics.com/knowledge-center/application-notes/imaging/understanding-focal-length-and-field-of-view/).
+
+| Scene width at 10 m | Frame width | 4.5 mm | 5.6 mm | 9 mm |
 |---|---:|---:|---:|---:|
-| 15 м | 3840 px | 1,2 px | 1,4 px | 2,3 px |
-| 3 м | 1920 px | 2,9 px | 3,6 px | 5,8 px |
-| 3 м | 3840 px | 5,8 px | 7,2 px | 11,5 px |
-| 1,5 м | 3840 px | 11,5 px | 14,3 px | 23,0 px |
+| 15 m | 3840 px | 1.2 px | 1.4 px | 2.3 px |
+| 3 m | 1920 px | 2.9 px | 3.6 px | 5.8 px |
+| 3 m | 3840 px | 5.8 px | 7.2 px | 11.5 px |
+| 1.5 m | 3840 px | 11.5 px | 14.3 px | 23.0 px |
 
-Для ориентира, 15 и 3 м примерно соответствуют широкоугольной камере и телеобъективу с эквивалентными фокусными расстояниями 24 и 120 мм в горизонтальном кадре. Такая пара есть, например, в [iPhone 16 Pro Max](https://support.apple.com/en-us/121032). Формат, стабилизация, обрезка и выбор объектива меняют реальное поле зрения. Таблица не доказывает совместимость конкретного устройства.
+A 15 m scene and a 3 m scene roughly correspond to 24 mm and 120 mm equivalent lenses in landscape orientation. The [iPhone 16 Pro Max](https://support.apple.com/en-us/121032) has this combination. The selected lens, video format, stabilization and cropping affect the actual field of view. Test each device separately before claiming compatibility.
 
-**Быстрая проверка без расчёта угла обзора.** Если отрезок 100 мм на листе занимает 130 пикселей в исходном кадре, метка 4,5 мм займёт около 5,9 пикселя. При этом даже заметная точка может оказаться слишком размытой для точного определения касания линии.
+**Quick scale check.** If the 100 mm reference line spans 130 pixels in the source frame, a 4.5 mm dot spans about 5.9 pixels. The dot may be visible yet too blurred to tell whether it touches a scoring line.
 
-### Первые 10 рабочих дней
+### First ten working days
 
-1. **Дни 1–2.** Распечатать [контрольную пару A4](../output/pdf/camera-test-10m.pdf) при 100%, проверить линейкой отрезок 100 мм. С 10 м снять оба листа по очереди в одном положении. Проверить основную камеру и доступный телеобъектив при обычном и слабом свете. Сравнить метки на трёх фонах в исходных кадрах видео. Начать с одного iPhone и одного Android. Для сравнения добавить телефон без телеобъектива, если доступен.
-2. **Дни 3–5.** Небольшими тестовыми приложениями получить кадры именно из CameraX и AVFoundation. Сохранить фактические размеры буфера, объектив, режим, масштаб и фрагмент листа без изменения размера. Сравнить с видео штатной камеры. Повторить с реальной бумагой и пробоинами, особенно на тёмных участках.
-3. **Дни 6–9.** В Python и OpenCV совместить кадры и выделить устойчивые изменения. Для каждой перспективной конфигурации отложить для независимой проверки хотя бы 30 отдельных видимых пробоин и 10 минут без новых попаданий. На других записях настроить обработку теней, вибрации и пауз.
-4. **День 10.** Показать размеченную запись и таблицу по устройствам. Для продолжения автоматического режима на обеих платформах выбрать хотя бы по одной рабочей конфигурации. Предварительный ориентир на каждую — найдены хотя бы 27 из 30 отдельных пробоин, за серию не более одной лишней отметки, за контрольную паузу нет ложных начислений. Отдельно указать ошибки у линий и долю ручных исправлений.
+1. **Days 1–2.** Print the [A4 test pair](../output/pdf/camera-test-10m.pdf) at 100% and verify the 100 mm line with a ruler. Record each sheet in the same position from 10 m. Test the main camera and any telephoto lens in normal and low light. Compare the dots against all three backgrounds in the original video frames. Start with one iPhone and one Android phone. Include a phone without a telephoto lens if available.
+2. **Days 3–5.** Use small test apps to collect frames directly from CameraX and AVFoundation. Save the actual buffer dimensions, lens, mode, zoom and an unscaled crop. Compare these with footage from the system camera app. Repeat with real paper and holes, especially in dark areas.
+3. **Days 6–9.** Align frames in Python with OpenCV and isolate persistent changes. For each promising configuration, reserve at least 30 distinct visible holes and 10 minutes without new hits for independent evaluation. Use other recordings to tune handling of shadows, vibration and pauses.
+4. **Day 10.** Present an annotated recording and a table of results by device. For automatic detection on both platforms, identify at least one working configuration per platform. The preliminary goal per configuration is at least 27 of 30 visible holes, at most one extra marker in the series and zero false scores during the control interval. Report scoring errors near lines and the share of hits requiring manual correction separately.
 
-Если на 10 м точка видна, но положение относительно линии ненадёжно, оставить автоматические отметки и подтверждение спорных баллов. Если сам след теряется, проверить доступный телеобъектив или внешнюю оптику у спортсмена. Резервный режим — разбор фото листа крупным планом после серии с ручной правкой. По одному фото нельзя восстановить порядок попаданий. Второй телефон потребовал бы отдельного согласования и в оценку не входит.
+If a hole is visible at 10 m but its position relative to a line is uncertain, mark it automatically and ask for score confirmation. If the trace disappears, try a telephoto lens or an optical attachment at the shooter's position. A fallback is to review a close-up photo after the series and correct it manually. A single photo cannot recover the order of hits. A second phone would require a separate decision and falls outside this estimate.
 
-## 2. Как поддержать разные мишени
+## 2. Support different targets
 
-Нахождение новой пробоины и присвоение баллов — два независимых шага. Поэтому новый макет можно добавить без переобучения детектора, если на бумаге по-прежнему различимы следы.
+Detecting a new hole and assigning points are separate operations. As long as holes remain visible on the paper, a new layout can be added without retraining the detector.
 
-| Тип | Что настраиваем | Результат |
+| Target type | Configuration | Result |
 |---|---|---|
-| Круги с одним центром | Центр, радиусы, баллы, правило касания | Номер, координаты, балл, сумма |
-| Несколько центров на листе | Положение и кольца каждой области, границы областей | Баллы по центрам и по листу |
-| Фигурные зоны | Контуры, цена зоны, приоритет пересечений | Баллы по заданным зонам |
-| Произвольный лист | Четыре угла, при наличии физический размер | Метки и количество, ручной ввод баллов |
+| Single center | Center, radii, scores and line-touch rule | Hit number, coordinates, score and total |
+| Multiple centers | Location, rings and boundaries of each scoring area | Subtotals by center and a sheet total |
+| Shaped zones | Contours, point values and overlap priority | Scores for the defined zones |
+| Custom sheet | Four corners and physical size if known | Markers, count and manual scores |
 
-В первой версии предусмотреть по одному проверенному образцу первых трёх видов и свободный режим. Спортсмен выбирает образец по миниатюре, приложение автоматически находит его в кадре. Если не получилось, пользователь указывает четыре угла. Отдельный редактор произвольных зон и автоматическое угадывание типа листа можно добавить после проверки спроса.
+Include one verified sample of each of the first three types and a custom mode. The shooter selects a thumbnail and the app locates the pattern in the frame. If detection fails, let the shooter mark four corners. Consider a custom zone editor and automatic target identification after assessing demand.
 
-**Формат шаблона.** Версионируемый JSON хранит размер листа в мм, опорные точки, области, баллы и правила пограничных попаданий. При печати в другом масштабе нужен реальный контрольный размер. Сохранённая серия ссылается на конкретную версию. При неизвестном размере свободный режим хранит относительные координаты и не рассчитывает касания в миллиметрах.
+**Template format.** Store sheet dimensions in millimeters, reference points, scoring areas, values and boundary rules in versioned JSON. When print scale changes, use an actual measured reference length. A saved series refers to a specific template version. If the dimensions are unknown, custom mode stores relative coordinates and skips millimeter-based line-touch calculations.
 
-**Правила счёта.** Для тренировочного шаблона можно считать по центру или по касанию края пробоины. Например, при радиусе зоны 20 мм, расстоянии до центра 21 мм и диаметре 4,5 мм центр вне зоны, а край перекрывает её на 1,25 мм. Если погрешность измерения больше этого запаса, показать увеличенный фрагмент для подтверждения. Для каждой дисциплины правила и контрольные примеры следует проверить отдельно. Результат предназначен для тренировок.
+**Scoring rules.** A practice template can score by the hole center or by edge contact. With a 20 mm zone radius, a hole center 21 mm away and a 4.5 mm hole diameter, the center lies outside the zone while the edge extends 1.25 mm into it. If measurement uncertainty exceeds that margin, show an enlarged crop for confirmation. Verify the rules and reference examples for each discipline separately. Scores are for training.
 
-## 3. На чём писать
+## 3. Proposed technology stack
 
-| Часть | Выбор | Зачем |
+| Component | Technology | Purpose |
 |---|---|---|
-| Проверка идеи | Python, OpenCV, NumPy на компьютере | Быстро прогонять одни и те же записи с разными параметрами, сравнивать ошибки |
-| Приложение | Flutter и Dart | Общие экраны, состояние серии, правила баллов, история и экспорт изображений |
-| Камера iOS | Swift и [AVFoundation](https://developer.apple.com/documentation/avfoundation/avcapturevideodataoutput) | Получать видеокадры, управлять [фокусом](https://developer.apple.com/documentation/avfoundation/avcapturedevice/focuspointofinterest) и [увеличением](https://developer.apple.com/documentation/avfoundation/avcapturedevice/videozoomfactor) |
-| Камера Android | Kotlin и [CameraX ImageAnalysis](https://developer.android.com/media/camera/camerax/analyze) | Предпросмотр, [фокус и увеличение](https://developer.android.com/media/camera/camerax/configuration), анализ последнего доступного кадра |
-| Детектор | Общая библиотека C++ с OpenCV, [Android NDK и JNI](https://developer.android.com/studio/projects/add-native-code), обёртка Objective-C++ на iOS | Один и тот же алгоритм обработки изображения и тестовые примеры для обеих платформ |
-| Связь с интерфейсом | [Pigeon](https://docs.flutter.dev/platform-integration/platform-channels) и встроенный вид камеры для [iOS](https://docs.flutter.dev/platform-integration/ios/platform-views) и [Android](https://docs.flutter.dev/platform-integration/android/platform-views) | Команды и события с типами, проверяемыми при сборке. Видеокадры остаются в нативной части |
-| Данные и отправка | [SQLite через sqflite](https://docs.flutter.dev/cookbook/persistence/sqlite), локальные файлы, [share_plus](https://pub.dev/packages/share_plus) | Работа без интернета, системное меню «Поделиться» для изображений и видео |
+| Feasibility study | Python, OpenCV and NumPy on a computer | Replay identical footage with different settings and compare errors |
+| App | Flutter and Dart | Share screens, series state, scoring rules, history and image export |
+| iOS camera | Swift and [AVFoundation](https://developer.apple.com/documentation/avfoundation/avcapturevideodataoutput) | Access video frames and control [focus](https://developer.apple.com/documentation/avfoundation/avcapturedevice/focuspointofinterest) and [zoom](https://developer.apple.com/documentation/avfoundation/avcapturedevice/videozoomfactor) |
+| Android camera | Kotlin and [CameraX ImageAnalysis](https://developer.android.com/media/camera/camerax/analyze) | Show a preview, control [focus and zoom](https://developer.android.com/media/camera/camerax/configuration) and analyze the latest frame |
+| Detector | Shared C++ library with OpenCV, [Android NDK and JNI](https://developer.android.com/studio/projects/add-native-code), Objective-C++ wrapper on iOS | Use the same image processing algorithm and fixtures on both platforms |
+| UI integration | [Pigeon](https://docs.flutter.dev/platform-integration/platform-channels) and native camera views for [iOS](https://docs.flutter.dev/platform-integration/ios/platform-views) and [Android](https://docs.flutter.dev/platform-integration/android/platform-views) | Type-check commands and events at build time while keeping video buffers in native code |
+| Storage and sharing | [SQLite via sqflite](https://docs.flutter.dev/cookbook/persistence/sqlite), local files and [share_plus](https://pub.dev/packages/share_plus) | Work offline and open the system share sheet for images and video |
 
-**Почему такой выбор.** Интерфейс и подсчёт баллов удобно поддерживать в одном проекте. С камерой всё равно придётся работать отдельно на каждой платформе, чтобы проверять реальное разрешение, доступность объектива и время обработки. Цена решения — две небольшие интеграции камеры и сборка C++ под две ОС. Пока оптика не проверена, достаточно двух пробных экранов камеры и скрипта на компьютере. Переносить алгоритм в C++ стоит после проверки.
+**Why this design.** One project can handle the interface and scoring. Each platform still needs checks for actual resolution, lens availability and processing time. The cost of a native detector is two camera integrations and C++ builds for two operating systems. Two camera test screens and a desktop script should suffice for the optics study. Decide on the C++ port after that study.
 
-**Когда нужна нейросеть.** Сначала собрать типичные ошибки обычного сравнения кадров. Если детали видны, но детектор путает их с краями разметки или разрывами бумаги, обучить небольшой классификатор фрагментов и сравнить с исходным алгоритмом на тех же независимых сериях. Отсутствие различимого следа останется физическим ограничением.
+**When to consider a neural network.** Collect typical failures of ordinary frame comparison. If details are visible but printed edges and torn paper confuse the detector, train a small classifier on image crops and compare it with the baseline on the same held-out series. No classifier can reliably recover a trace the camera cannot resolve.
 
-## 4. От кадра до результата
+## 4. From a frame to a result
 
-1. **Настройка.** Найти лист по контуру и опорным точкам. Предложить поправить положение телефона, если край листа выходит из кадра. Выбрать доступный объектив, плавно увеличить лист с запасом по краям, сфокусироваться и дождаться стабильной яркости. Проверить резкость и масштаб на реальном потоке. При недостаточной детализации объяснить причину и предложить ручной режим.
-2. **Калибровка.** По четырём точкам [выпрямить перспективу](https://docs.opencv.org/4.x/da/d54/group__imgproc__transform.html), проверить совпадение разметки с выбранным шаблоном. Собрать опорное изображение из нескольких стабильных кадров. Пробоины, которые уже есть на листе, исключить из новой серии.
-3. **Наблюдение.** Анализировать только область листа в исходном разрешении. Начать с 5–10 кадров в секунду, проверить на устройстве. Выравнивать небольшие сдвиги по неподвижным деталям [с помощью OpenCV](https://docs.opencv.org/4.x/dc/d6b/group__video__track.html), компенсировать изменение освещения. При сильном сдвиге, смазе или перекрытии листа приостановить начисление и показать предупреждение.
-4. **Новая пробоина.** Сравнить стабильный кадр с последним принятым состоянием листа. Искать как тёмные, так и светлые изменения, проверить размер и устойчивость на 2–3 кадрах. Уточнить центр, сохранить время первого появления, кадр и фрагменты до и после. Затем обновить опору, чтобы одна пробоина не учитывалась повторно. Пример метода — [исследование о сравнении изображений до и после попадания](https://ieeexplore.ieee.org/abstract/document/9978404).
-5. **Проверка.** Передать в Dart координаты на листе, оценку погрешности, время и путь к кадру. Для достоверного попадания сразу показать номер и балл. Пограничные случаи и частичные наложения оставить на проверку без изменения подтверждённой суммы. Если одновременно появились несколько отметок, не придумывать порядок внутри одного интервала.
-6. **Исправления.** Дать добавить, переместить или отменить отметку, ввести балл вручную и пересчитать сумму. Полное попадание в старое отверстие без видимого изменения и промах мимо листа камера самостоятельно различить не сможет. Показывать «Обнаружено попаданий». При заданном количестве выстрелов предлагать сверить расхождение.
-7. **Сброс.** «Новая серия» сохраняет предыдущую, обнуляет счёт и заново снимает опорный кадр. Для прежнего листа сохраняется геометрия после проверки. После замены листа заново выбирается и калибруется шаблон. Удаление истории доступно отдельно с подтверждением.
+1. **Setup.** Locate the sheet using its outline and reference points. Ask the user to reposition the phone if an edge is cut off. Select an available lens, zoom smoothly while leaving a margin, focus and wait for brightness to stabilize. Check sharpness and scale in the actual stream. Explain insufficient detail and offer manual mode.
+2. **Calibration.** Use four points for [perspective correction](https://docs.opencv.org/4.x/da/d54/group__imgproc__transform.html). Verify the layout against the selected template. Build a reference image from several stable frames. Exclude holes already on the sheet from the new series.
+3. **Monitoring.** Analyze only the sheet region at source resolution. Start at 5–10 frames per second and measure on hardware. Use [OpenCV](https://docs.opencv.org/4.x/dc/d6b/group__video__track.html) to align small shifts against stable details and compensate for lighting changes. Pause scoring and show a warning if the sheet moves significantly, blurs or becomes obscured.
+4. **New hole.** Compare a stable frame with the last accepted state of the paper. Look for both dark and light changes. Check their size and persistence over 2–3 frames. Refine the center and save the time of first appearance, the frame and before/after crops. Update the reference to avoid counting the same hole twice. See the [study on comparing target images before and after a hit](https://ieeexplore.ieee.org/abstract/document/9978404).
+5. **Review.** Send target coordinates, estimated error, time and the frame path to Dart. Show the number and score for a reliable hit immediately. Hold borderline and partially overlapping hits for review without changing the confirmed total. If several appear together, preserve uncertainty about their order within that interval.
+6. **Corrections.** Allow the shooter to add, move or remove a marker, enter a score manually and recalculate the total. The camera cannot distinguish a shot through an existing hole with no visible change from a miss outside the sheet. Label the count **Hits detected**. If an expected shot count is available, flag discrepancies for review.
+7. **Reset.** **New series** saves the previous series, clears the active score and captures a fresh reference. Reuse the geometry of the same sheet after verification. When the sheet changes, select and calibrate the template again. Deleting history is a separate action with confirmation.
 
-### Снимки и видео
+### Images and video
 
-- **В первой версии** сохранять кадр из потока в момент подтверждения и отдельно координаты. Экспортировать изображение выбранного попадания или всей серии с номерами, итогом и названием мишени. Оставлять пробоину видимой внутри тонкой окружности, выносить подписи в свободное место. После правки собирать изображение заново. По умолчанию отправлять только область листа без геометок.
-- **В следующей версии** добавить ролик MP4/H.264 без звука, например 2 секунды до первого видимого изменения и 3 после. Хранить в памяти короткий циклический буфер сжатых кадров с запасом на подтверждение и ключевой кадр. На iOS оценить [VideoToolbox](https://developer.apple.com/documentation/videotoolbox/vtcompressionsession-api-collection) и [AVAssetWriter](https://developer.apple.com/documentation/avfoundation/avassetwriter), на Android — [MediaCodec](https://developer.android.com/reference/android/media/MediaCodec), [MediaMuxer](https://developer.android.com/reference/android/media/MediaMuxer) и [Media3 Transformer](https://developer.android.com/media/media3/transformer/transformations). Накладывать отметку по времени события при экспорте. Начало серии может дать укороченный ролик.
-- **Приоритет у подсчёта.** Если запись снижает разрешение анализа, перегревает телефон или не хватает места, предупредить и оставить снимки. Альтернатива для таких устройств — явно обозначенный повтор из кадров «до» и «после». Перед отправкой показывать предпросмотр. Пользователь сам выбирает приложение и подтверждает публикацию.
+- **First version.** Save a frame from the stream when a hit is confirmed and store coordinates separately. Export an individual hit or the full series with numbers, score and target name. Draw a thin circle around the hole and place labels in open space. Regenerate the image after edits. Share only the target area by default, without location metadata.
+- **Next version.** Add silent MP4/H.264 clips, for example two seconds before the first visible change and three seconds after. Use a short circular buffer of encoded frames with enough margin for confirmation and a keyframe. Evaluate [VideoToolbox](https://developer.apple.com/documentation/videotoolbox/vtcompressionsession-api-collection) and [AVAssetWriter](https://developer.apple.com/documentation/avfoundation/avassetwriter) on iOS, and [MediaCodec](https://developer.android.com/reference/android/media/MediaCodec), [MediaMuxer](https://developer.android.com/reference/android/media/MediaMuxer) and [Media3 Transformer](https://developer.android.com/media/media3/transformer/transformations) on Android. Add markers at the event time during export. A clip near the start of a series may be shorter.
+- **Prioritize scoring.** If recording reduces analysis resolution, overheats the phone or runs out of storage, warn the user and keep still images. Another option is a clearly labeled replay made from before and after frames. Show a preview before sharing. The user selects the destination and confirms publication.
 
-## 5. Сроки и критерии готовности
+## 5. Estimates and acceptance criteria
 
-Оценка для одного опытного разработчика с полной занятостью, доступом к двум платформам и регулярным доступом к образцам и записям. Конкретные сроки стоит уточнить после первых 10 рабочих дней.
+These estimates assume one experienced full-time developer, access to both platforms and regular access to samples and recordings. Revisit the estimates after the first ten working days.
 
-| Этап | Срок | Что можно проверить |
+| Phase | Duration | Verifiable outcome |
 |---|---:|---|
-| 1. Оптика и прототип, задачи 01–06 | 2 недели | Доказательство на записи с 10 м и список рабочих режимов |
-| 2. Общий детектор и шаблоны, 07–12 | 2–3 недели | Повторяемая разметка контрольных записей, проверенные правила баллов |
-| 3. Камера и живая серия, 13–18 | 2–3 недели | На Android и iPhone видны новые попадания и счёт, доступна коррекция |
-| 4. История, сброс и снимки, 19–21 | 1–2 недели | Полная тренировка и отправка снимка без сервера |
-| 5. Проверка в тире и закрытая бета, 22–24 | 1–2 недели | Сборки TestFlight и Google Play для внутреннего тестирования, отчёт по устройствам |
-| 6. Короткие ролики, 25–27 | ещё 2–4 недели | Проверенный экспорт с отметками, включая отключение видео при перегрузке |
+| 1. Optics and prototype, tasks 01–06 | 2 weeks | Annotated recording at 10 m and a list of working modes |
+| 2. Shared detector and templates, 07–12 | 2–3 weeks | Repeatable results on control recordings and verified scoring rules |
+| 3. Camera and live series, 13–18 | 2–3 weeks | New hits, scores and corrections on Android and iPhone |
+| 4. History, reset and snapshots, 19–21 | 1–2 weeks | Complete practice and share an image without a server |
+| 5. Range tests and closed beta, 22–24 | 1–2 weeks | TestFlight and Google Play internal builds with a device report |
+| 6. Short clips, 25–27 | 2–4 more weeks | Verified annotated export and video fallback under load |
 
-**Итого до закрытой беты со снимками — 8–12 недель, с короткими роликами — 10–16 недель.** Оценка предполагает удачную проверку оптики. В неё не входят разработка внешней камеры, обучение модели, полноценный редактор мишеней и ожидание публичной публикации.
+**Estimated time to a closed beta is 8–12 weeks with snapshots or 10–16 weeks with short clips.** This assumes the optics study succeeds. It excludes external camera development, model training, a full target editor and public store review time.
 
-### Как измерять качество
+### Measure quality
 
-Предлагаемые цели пилота ниже. Реальные результаты пока не измерены. Разделить записи по целым тренировкам, оставить отдельные серии для проверки после настройки. Для каждого поддерживаемого сочетания телефона, объектива, диаметра и макета собрать хотя бы 100 видимых отдельных попаданий в нескольких сериях и 30 минут контрольного видео без новых пробоин. Проверять по независимому журналу и фотографиям листа крупным планом.
+The following are proposed pilot targets. Field results have yet to be measured. Split recordings by complete training sessions and reserve independent series for evaluation after tuning. For each supported combination of phone, lens, hole diameter and layout, collect at least 100 distinct visible hits across multiple series and 30 minutes of footage without new holes. Compare against an independent log and close-up photos.
 
-Зафиксировать способ проверки до начала испытаний. Сопоставлять одну автоматическую отметку только с одной реальной пробоиной в том же временном интервале. Для первого прогона принять допустимое смещение центра в половину диаметра пробоины. Считать исходное качество до ручных исправлений. Отдельно записывать итог после правок. Несколько телефонов могут снимать одну серию одновременно, чтобы сравнение было честным.
+Define the matching rules before testing. Match each automatic marker to at most one real hole in the same time interval, and each hole to at most one marker. For the first run, allow a center error of half the hole diameter. Measure performance before manual corrections and record the corrected results separately. Multiple phones can record the same series to make comparisons fair.
 
-| Показатель | Ориентир для закрытой беты |
+| Metric | Closed beta target |
 |---|---|
-| Полнота обнаружения | Найдены не менее 95 из 100 отдельных видимых попаданий с верным местом. Спорные отметки учитывать отдельно от автоматических |
-| Точность автоматических отметок | Не менее 98% автоматически принятых отметок соответствуют реальным попаданиям. Дубликат считается ошибкой |
-| Баллы | Не менее 95% совпадений с ручной оценкой среди автоматически оценённых. Показать отдельно долю попаданий, получивших балл автоматически, цель 90% и выше для видимых одиночных |
-| Скорость | В 95% случаев отметка появляется в течение 1 секунды с первого стабильного кадра с пробоиной |
-| Устойчивость | 30 минут работы без сбоя, повторного начисления после сброса и ложных отметок на контрольной записи |
+| Detection recall | Locate at least 95 of 100 distinct visible hits correctly. Report review candidates separately from automatic hits |
+| Automatic marker precision | At least 98% of accepted markers correspond to actual hits. Duplicates count as errors |
+| Scoring | At least 95% agreement with manual scores among automatically scored hits. Report coverage separately, aiming to score at least 90% of visible isolated hits automatically |
+| Latency | Show a marker within one second of the first stable frame containing the hole in 95% of cases |
+| Stability | Run for 30 minutes without a crash, duplicate scoring after reset or false marks on the control recording |
 
-Проверить также тёмный центр, край зоны, несколько пробоин подряд, полные и частичные наложения, колебание листа, смену света, сворачивание приложения и заполненное хранилище. В отчёте показать **все** известные выстрелы, отдельно невидимые следы, пропуски и ручные исправления. Указать точность локализации в миллиметрах и интервал между попаданиями, который подтверждён тестами. Для шаблона без размеров использовать пиксели исходного кадра.
+Also test dark centers, scoring boundaries, rapid consecutive hits, full and partial overlaps, paper motion, lighting changes, backgrounding and full storage. Account for **all** known shots in the report, separating invisible traces, missed detections and manual edits. Report localization error in millimeters and the shortest verified interval between hits. Use source pixels for templates without physical dimensions.
 
-## Что уточнить на первых образцах
+## Questions for the first samples
 
-- Какие три реальных листа взять первыми, каковы их размеры и правила подсчёта на линии?
-- Как выглядят самые мелкие пробоины на светлой и тёмной части этих листов?
-- Какие модели Android и iPhone доступны для измерений, как часто в серии появляются новые следы?
+- Which three physical sheets should come first? What are their dimensions and line-touch rules?
+- How do the smallest holes appear on light and dark parts of those sheets?
+- Which Android and iPhone models are available, and how frequently do new marks appear in a series?
 
-Первая практическая задача — сравнить пару контрольных листов с 10 м на доступных телефонах. По результатам выбрать объектив и режим для проверки на реальных записях.
+Start by comparing the two reference sheets at 10 m on the available phones. Use the results to select a lens and capture mode for real recordings.

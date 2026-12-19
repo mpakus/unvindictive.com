@@ -64,7 +64,7 @@ class _SessionPageState extends State<SessionPage> with WidgetsBindingObserver {
     } else if (state == AppLifecycleState.resumed && reopen) {
       reopen = false;
       feed.open();
-      _tell('Снова совместите рамку. Счёт сохранён.');
+      _tell('Realign the frame. Your score is saved.');
     }
   }
 
@@ -125,7 +125,7 @@ class _SessionPageState extends State<SessionPage> with WidgetsBindingObserver {
         final jpeg = await compute(encodeFrame, f);
         saved = await widget.store.saveFrame(series.id, jpeg);
       } catch (_) {
-        _tell('Не удалось сохранить снимок. Проверьте свободное место.');
+        _tell('Could not save the image. Check available storage.');
       }
     }
     if (!mounted) return;
@@ -175,7 +175,7 @@ class _SessionPageState extends State<SessionPage> with WidgetsBindingObserver {
       }
     }
     if (camera && !paused) {
-      _tell('Для ручной отметки нажмите «Пауза».');
+      _tell('Tap Pause to mark a hit manually.');
       return;
     }
     if (camera && feed.frame == null) return;
@@ -236,18 +236,18 @@ class _SessionPageState extends State<SessionPage> with WidgetsBindingObserver {
       final confirm = await showDialog<bool>(
         context: context,
         builder: (context) => AlertDialog(
-          title: const Text('Новая серия?'),
+          title: const Text('Start a new series?'),
           content: Text(
-            'Текущая серия останется в истории.${pending ? ' Неподтверждённые попадания не войдут в сумму. После сброса изменить их нельзя.' : ''}${camera ? ' Камера заново запомнит состояние листа.' : ''}',
+            'This series will stay in History.${pending ? ' Unconfirmed hits will earn no points. You cannot edit them after the reset.' : ''}${camera ? ' The camera will take a new reference image.' : ''}',
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context, false),
-              child: const Text('Отмена'),
+              child: const Text('Cancel'),
             ),
             FilledButton(
               onPressed: () => Navigator.pop(context, true),
-              child: const Text('Начать заново'),
+              child: const Text('Start over'),
             ),
           ],
         ),
@@ -278,18 +278,18 @@ class _SessionPageState extends State<SessionPage> with WidgetsBindingObserver {
     final leave = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Остались спорные отметки'),
+        title: const Text('Some hits still need review'),
         content: const Text(
-          'Они останутся в истории без баллов. Исправить их можно только до завершения серии.',
+          'These hits will stay in History without scores. You can only edit them before you finish this series.',
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Завершить'),
+            child: const Text('Finish'),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Проверить'),
+            child: const Text('Review'),
           ),
         ],
       ),
@@ -310,7 +310,7 @@ class _SessionPageState extends State<SessionPage> with WidgetsBindingObserver {
     try {
       final result = findPrint(f.gray, f.size);
       if (result == null) {
-        _tell('Контур не найден. Переместите рамку и измените её размер.');
+        _tell('Could not find the target outline. Move and resize the frame.');
         await feed.focus();
         return;
       }
@@ -340,7 +340,7 @@ class _SessionPageState extends State<SessionPage> with WidgetsBindingObserver {
         );
       }
       await feed.focus();
-      _tell('Проверьте совпадение рамки с разметкой.');
+      _tell('Check that the guide lines match the printed target.');
     } finally {
       if (mounted) setState(() => automaticFit = false);
     }
@@ -355,7 +355,7 @@ class _SessionPageState extends State<SessionPage> with WidgetsBindingObserver {
         canPop: !blocked && !pending,
         onPopInvokedWithResult: (ok, _) {
           if (!ok && failed) {
-            _tell('Повторите сохранение или выйдите без сохранения.');
+            _tell('Try saving again or exit without saving.');
           } else if (!ok && !blocked && pending) {
             _confirmExit();
           }
@@ -364,21 +364,21 @@ class _SessionPageState extends State<SessionPage> with WidgetsBindingObserver {
           appBar: AppBar(
             title: Text(
               widget.demo
-                  ? 'Деморежим'
+                  ? 'Demo mode'
                   : setup
-                  ? 'Настройка камеры'
+                  ? 'Camera setup'
                   : target.title,
               style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 19),
             ),
             actions: [
               if (!setup)
                 IconButton(
-                  tooltip: 'Новая серия',
+                  tooltip: 'New series',
                   onPressed: blocked ? null : _reset,
                   icon: const Icon(Icons.restart_alt_rounded),
                 ),
               IconButton(
-                tooltip: 'Поделиться',
+                tooltip: 'Share',
                 onPressed: shots.isEmpty || blocked ? null : _share,
                 icon: const Icon(Icons.ios_share_rounded),
               ),
@@ -421,11 +421,11 @@ class _SessionPageState extends State<SessionPage> with WidgetsBindingObserver {
                             ),
                             FilledButton(
                               onPressed: () => feed.open(),
-                              child: const Text('Повторить'),
+                              child: const Text('Retry'),
                             ),
                             TextButton(
                               onPressed: () => Navigator.maybePop(context),
-                              child: const Text('Вернуться'),
+                              child: const Text('Go back'),
                             ),
                           ] else ...[
                             if (setup) _setupTitle() else _stats(),
@@ -499,7 +499,7 @@ class _SessionPageState extends State<SessionPage> with WidgetsBindingObserver {
   Widget _failure() => Column(
     children: [
       const Text(
-        'Ошибка сохранения. Проверьте свободное место.',
+        'Could not save the series. Check available storage.',
         style: TextStyle(color: warning),
       ),
       TextButton(
@@ -507,7 +507,7 @@ class _SessionPageState extends State<SessionPage> with WidgetsBindingObserver {
           setState(() => writing = true);
           await _persist();
         },
-        child: const Text('Повторить сохранение'),
+        child: const Text('Retry save'),
       ),
       TextButton(
         onPressed: () {
@@ -516,7 +516,7 @@ class _SessionPageState extends State<SessionPage> with WidgetsBindingObserver {
             if (mounted) Navigator.maybePop(context);
           });
         },
-        child: const Text('Выйти без сохранения'),
+        child: const Text('Exit without saving'),
       ),
     ],
   );
@@ -554,17 +554,17 @@ class _SessionPageState extends State<SessionPage> with WidgetsBindingObserver {
         target.diameterMm;
     return [
       const Text(
-        'Держите телефон вертикально. Перетащите рамку и совместите разметку с мишенью.',
+        'Hold your phone upright. Drag the frame to align the guide with the target.',
         style: TextStyle(color: muted, height: 1.35),
       ),
       if (enabled && diameterPx < 4)
         const Text(
-          'Мелкие следы могут быть не видны. Попробуйте телеобъектив.',
+          'Small holes may be hard to see. Try a telephoto lens.',
           style: TextStyle(color: warning),
         ),
       Row(
         children: [
-          const SizedBox(width: 68, child: Text('Зум')),
+          const SizedBox(width: 68, child: Text('Zoom')),
           Expanded(
             child: Slider(
               min: feed.minZoom,
@@ -587,7 +587,7 @@ class _SessionPageState extends State<SessionPage> with WidgetsBindingObserver {
       ),
       Row(
         children: [
-          const SizedBox(width: 68, child: Text('Рамка')),
+          const SizedBox(width: 68, child: Text('Frame')),
           Expanded(
             child: Slider(
               min: .12,
@@ -620,14 +620,14 @@ class _SessionPageState extends State<SessionPage> with WidgetsBindingObserver {
         children: [
           OutlinedButton(
             onPressed: enabled ? _autoFit : null,
-            child: const Text('Авто'),
+            child: const Text('Auto'),
           ),
           const SizedBox(width: 10),
           Expanded(
             child: FilledButton.icon(
               onPressed: enabled && !writing && !failed ? feed.start : null,
               icon: const Icon(Icons.play_arrow_rounded),
-              label: Text(shots.isEmpty ? 'Начать серию' : 'Продолжить'),
+              label: Text(shots.isEmpty ? 'Start series' : 'Resume'),
             ),
           ),
         ],
@@ -660,10 +660,10 @@ class _SessionPageState extends State<SessionPage> with WidgetsBindingObserver {
         );
     return Row(
       children: [
-        stat('Попадания', '${shots.length}'),
-        stat('Баллы', hasScore ? '${series.total}' : '—', color: accent),
+        stat('Hits', '${shots.length}'),
+        stat('Score', hasScore ? '${series.total}' : '—', color: accent),
         stat(
-          'Последнее',
+          'Last hit',
           last?.pending == true ? '?' : last?.score?.toString() ?? '—',
         ),
       ],
@@ -673,16 +673,16 @@ class _SessionPageState extends State<SessionPage> with WidgetsBindingObserver {
   List<Widget> _training() {
     final review = shots.indexWhere((s) => s.pending);
     final text = moving != null
-        ? 'Коснитесь нового места для №${moving! + 1}'
+        ? 'Tap the new location for hit #${moving! + 1}'
         : widget.demo
-        ? 'Коснитесь мишени, чтобы добавить попадание'
+        ? 'Tap the target to add a hit'
         : paused
-        ? 'Пауза · Касание добавит отметку, удержание — повторную'
+        ? 'Paused · Tap to add a hit. Hold to add another in the same spot.'
         : feed.unstable
-        ? 'Проверьте резкость и положение мишени'
+        ? 'Check focus and target alignment'
         : !feed.ready
-        ? 'Запоминаем исходное состояние…'
-        : 'Идёт распознавание';
+        ? 'Capturing reference image…'
+        : 'Detecting hits';
     return [
       Row(
         children: [
@@ -709,7 +709,7 @@ class _SessionPageState extends State<SessionPage> with WidgetsBindingObserver {
           onPressed: writing ? null : () => _edit(review),
           icon: const Icon(Icons.help_outline, color: warning),
           label: Text(
-            'Проверить попадание №${review + 1}',
+            'Review hit #${review + 1}',
             style: const TextStyle(color: warning),
           ),
         ),
@@ -718,7 +718,7 @@ class _SessionPageState extends State<SessionPage> with WidgetsBindingObserver {
         child: shots.isEmpty
             ? const Center(
                 child: Text(
-                  'Здесь появятся результаты серии',
+                  'Your hits will appear here',
                   style: TextStyle(color: muted),
                 ),
               )
@@ -745,7 +745,7 @@ class _SessionPageState extends State<SessionPage> with WidgetsBindingObserver {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Text(
-                                '№${i + 1}${s.manual ? ' · Р' : ''}',
+                                '#${i + 1}${s.manual ? ' · M' : ''}',
                                 style: const TextStyle(
                                   color: muted,
                                   fontSize: 12,
@@ -771,7 +771,7 @@ class _SessionPageState extends State<SessionPage> with WidgetsBindingObserver {
       if (moving != null)
         OutlinedButton(
           onPressed: () => setState(() => moving = null),
-          child: const Text('Отменить перенос'),
+          child: const Text('Cancel move'),
         )
       else if (camera)
         Row(
@@ -779,7 +779,7 @@ class _SessionPageState extends State<SessionPage> with WidgetsBindingObserver {
             if (paused || feed.unstable) ...[
               OutlinedButton(
                 onPressed: writing ? null : feed.align,
-                child: const Text('Рамка'),
+                child: const Text('Frame'),
               ),
               const SizedBox(width: 10),
             ],
@@ -791,16 +791,14 @@ class _SessionPageState extends State<SessionPage> with WidgetsBindingObserver {
                     ? feed.resume
                     : feed.pause,
                 icon: Icon(paused ? Icons.play_arrow : Icons.pause),
-                label: Text(paused ? 'Продолжить' : 'Пауза'),
+                label: Text(paused ? 'Resume' : 'Pause'),
               ),
             ),
           ],
         ),
       TextButton(
         onPressed: writing || failed ? null : () => Navigator.maybePop(context),
-        child: Text(
-          shots.isEmpty ? 'Завершить' : 'Завершить и открыть главную',
-        ),
+        child: Text(shots.isEmpty ? 'Finish' : 'Finish and return home'),
       ),
     ];
   }

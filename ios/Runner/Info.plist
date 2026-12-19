@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>NSCameraUsageDescription</key>
-	<string>Камера нужна для обнаружения пробоин и сохранения снимков мишени на этом устройстве.</string>
+	<string>Unvindictive uses the camera to detect new holes in paper targets and save target images on this device.</string>
 	<key>CFBundleDisplayName</key>
 	<string>Unvindictive</string>
 	<key>CFBundleExecutable</key>

@@ -23,9 +23,9 @@ MID_Y = TOP + SIZE / 2
 DARK, LIGHT = 0, 1
 STROKE = SIZE * .002
 LAYOUTS = (
-    ('Кольца', 'Диаметр круга 170 мм', 'Десять колец с шагом 8,5 мм. Баллы растут от 1 у края до 10 в центре.'),
-    ('4 центра', 'Ширина рамки 170 мм', 'Четыре круга диаметром 76,5 мм. В каждом круге по десять равных колец.'),
-    ('Зоны', 'Ширина рамки 170 мм', 'Три восьмиугольные зоны. От центра к краю они дают 10, 7 и 4 балла.'),
+    ('Rings', '170 mm outer diameter', 'Ten rings, each 8.5 mm wide. Scores increase from 1 at the edge to 10 at the center.'),
+    ('4 centers', '170 mm frame width', 'Four circles, each 76.5 mm across, with ten equal rings per circle.'),
+    ('Zones', '170 mm frame width', 'The three octagonal zones score 10, 7 and 4 points from the center out.'),
 )
 
 
@@ -98,9 +98,9 @@ def registration(pdf):
 
 def scale_check(pdf):
     segment(pdf, LEFT, 248, LEFT + SIZE, 248, .25, .6)
-    text(pdf, LEFT, 258, 'Контроль масштаба', 14, bold=True)
-    text(pdf, LEFT, 266, 'Печатайте на A4 при 100% без подгонки. Проверьте длину отрезка линейкой.', 11)
-    text(pdf, MID_X, 276, '100 мм', 10, align='center', bold=True)
+    text(pdf, LEFT, 258, 'Print scale', 14, bold=True)
+    text(pdf, LEFT, 266, 'Print on A4 at 100% with scaling off. Check the line below with a ruler.', 11)
+    text(pdf, MID_X, 276, '100 mm', 10, align='center', bold=True)
     segment(pdf, MID_X - 50, 279, MID_X + 50, 279, .45)
     for i in range(11):
         x = MID_X - 50 + i * 10
@@ -116,18 +116,18 @@ def main():
     output = Path('output/pdf/training-sheets.pdf')
     output.parent.mkdir(exist_ok=True, parents=True)
     pdf = canvas.Canvas(str(output), pagesize=A4, invariant=1)
-    pdf.setTitle('Тренировочные мишени | Рамка 170 мм')
+    pdf.setTitle('Training targets | 170 mm frame')
     pdf.setAuthor('Unvindictive')
     pdf.setCreator('Unvindictive')
-    pdf.setSubject('Печатные шаблоны для проверки подсчёта баллов на бумаге A4')
+    pdf.setSubject('Printable A4 targets for testing hit detection and scoring')
     for i, (title, dimension, hint) in enumerate(LAYOUTS, 1):
-        text(pdf, LEFT, 17, 'ТРЕНИРОВОЧНЫЕ МИШЕНИ', 9, bold=True)
+        text(pdf, LEFT, 17, 'PRACTICE TARGETS', 9, bold=True)
         text(pdf, LEFT + SIZE, 17, f'0{i}   /   03', 9, align='right', bold=True)
         segment(pdf, LEFT, 21, LEFT + SIZE, 21, .45)
         text(pdf, LEFT, 34, title, 25, bold=True)
         text(pdf, LEFT + SIZE, 34, dimension, 12, align='right', bold=True)
         text(pdf, LEFT, 43, hint, 11)
-        text(pdf, LEFT, 49, f'Выберите «{title}» в приложении и совместите рамку с угловыми метками.', 11)
+        text(pdf, LEFT, 49, f'Select “{title}” in the app and align the frame with the corner marks.', 11)
         registration(pdf)
         if i == 1:
             rings(pdf, MID_X, MID_Y, SIZE / 2)
