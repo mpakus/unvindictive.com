@@ -30,8 +30,10 @@ android {
 
     buildTypes {
         release {
-            // Local beta only. Configure a dedicated signing key before distribution.
-            signingConfig = signingConfigs.getByName("debug")
+            // CI signs the unsigned APK on an isolated runner after the build.
+            if (System.getenv("UNVINDICTIVE_UNSIGNED_APK") != "true") {
+                signingConfig = signingConfigs.getByName("debug")
+            }
         }
     }
 }

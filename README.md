@@ -19,6 +19,8 @@ Choose a target, mark hits, correct a score, preview a shareable image and revie
 
 ## Installation
 
+Tagged releases publish a signed Android APK to [GitHub Releases](https://github.com/mpakus/unvindictive.com/releases). The iOS build goes to TestFlight once the Apple team key and app record are configured. See [Release setup and recovery](docs/releases.md) for signing, tag formats and preview builds.
+
 ### iPhone
 
 Requires iOS 15 or later. The local arm64 build is unsigned. Sign the project in Xcode to install it on your iPhone. See the [Flutter guide to pairing and code signing](https://docs.flutter.dev/platform-integration/ios/setup).

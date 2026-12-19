@@ -34,6 +34,16 @@ migrate_working_dir/
 /output/beta/
 /coverage/
 
+# Local signing material
+*.p8
+*.p12
+*.mobileprovision
+*.jks
+*.keystore
+*.pfx
+*.ipa
+*.apk
+
 # Symbolication related
 app.*.symbols
 
