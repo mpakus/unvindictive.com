@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -169,7 +170,7 @@ class _HomeState extends State<Home> {
                     ),
                     const SizedBox(height: 6),
                     const Text(
-                      'Paper target  ·  10 m',
+                      kIsWeb ? 'Manual scoring demo' : 'Paper target  ·  10 m',
                       style: TextStyle(color: muted, fontSize: 16),
                     ),
                     const SizedBox(height: 18),
@@ -221,21 +222,35 @@ class _HomeState extends State<Home> {
                       ),
                     ),
                     const SizedBox(height: 15),
-                    FilledButton.icon(
-                      onPressed: () => _start(false),
-                      icon: const Icon(Icons.photo_camera_outlined),
-                      label: const Text('Open camera'),
-                    ),
-                    const SizedBox(height: 6),
-                    TextButton.icon(
-                      onPressed: () => _start(true),
-                      icon: const Icon(Icons.touch_app_outlined),
-                      label: const Text('Try without a camera'),
-                      style: TextButton.styleFrom(
-                        foregroundColor: Colors.white,
-                        minimumSize: const Size(0, 48),
+                    if (kIsWeb) ...[
+                      FilledButton.icon(
+                        onPressed: () => _start(true),
+                        icon: const Icon(Icons.touch_app_outlined),
+                        label: const Text('Start a series'),
                       ),
-                    ),
+                      const SizedBox(height: 12),
+                      const Text(
+                        'Tap to mark hits. History stays in this browser. Camera detection is available in the mobile app.',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(color: muted),
+                      ),
+                    ] else ...[
+                      FilledButton.icon(
+                        onPressed: () => _start(false),
+                        icon: const Icon(Icons.photo_camera_outlined),
+                        label: const Text('Open camera'),
+                      ),
+                      const SizedBox(height: 6),
+                      TextButton.icon(
+                        onPressed: () => _start(true),
+                        icon: const Icon(Icons.touch_app_outlined),
+                        label: const Text('Try without a camera'),
+                        style: TextButton.styleFrom(
+                          foregroundColor: Colors.white,
+                          minimumSize: const Size(0, 48),
+                        ),
+                      ),
+                    ],
                   ],
                 ),
               ),

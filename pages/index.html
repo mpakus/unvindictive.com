@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unvindictive · Paper target scoring</title>
+  <meta name="description" content="Keep score on paper targets. Try manual scoring in your browser, print practice sheets or download the Android app for camera detection.">
+  <meta name="theme-color" content="#f9f8f1">
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="gallery.js" defer></script>
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="./"><img src="icon.png" width="42" height="42" alt="">Unvindictive</a>
+    <nav aria-label="Main">
+      <a href="#print">Print targets</a>
+      <a href="#help">Help</a>
+      <a href="https://github.com/mpakus/unvindictive.com" class="repo">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero wrap" aria-labelledby="title">
+      <div class="intro">
+        <h1 id="title">Score your<br>paper targets.</h1>
+        <p>Track hits with your phone’s camera, check each score and share a marked image of your series.</p>
+        <div class="actions">
+          <a href="app/" class="button primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.75 19 12 7 19.25z" fill="currentColor"/></svg>Try in browser</a>
+          <a class="button" href="https://github.com/mpakus/unvindictive.com/releases/download/@TAG@/Unvindictive-@TAG@.apk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>Android APK</a>
+        </div>
+        <p class="note">Mark hits manually in your browser. Camera detection is available in the <a href="https://github.com/mpakus/unvindictive.com/releases/tag/@TAG@">Android beta</a>.</p>
+      </div>
+      <figure aria-label="App screenshots" aria-roledescription="carousel">
+        <div class="stage">
+          <div class="disc" aria-hidden="true"></div>
+          <a class="phone" href="screenshots/demo-series.png" aria-label="Open full-size screenshot">
+            <img id="screen" src="screenshots/demo-series.png" width="1206" height="2622" alt="Five hits marked on a ring target with a total score of 39" fetchpriority="high">
+          </a>
+        </div>
+        <figcaption>
+          <button id="prev" aria-label="Previous screenshot">←</button>
+          <span id="caption" aria-live="polite">Series scoring</span>
+          <button id="next" aria-label="Next screenshot">→</button>
+        </figcaption>
+      </figure>
+    </section>
+    <section class="paper" id="print">
+      <div class="wrap split">
+        <div>
+          <h2>Print a target</h2>
+          <p>Print on A4 at actual size. Check the 100 mm scale line with a ruler before you start.</p>
+        </div>
+        <div class="files">
+          <a href="training-sheets.pdf"><img src="targets.png" alt="" width="64" height="90" loading="lazy"><span>Practice targets<small>Rings, four centers and zones</small></span><strong>PDF ↓</strong></a>
+          <a href="camera-test-10m.pdf"><img src="camera.png" alt="" width="64" height="90" loading="lazy"><span>Camera test<small>Check visibility at 10 m</small></span><strong>PDF ↓</strong></a>
+        </div>
+      </div>
+    </section>
+    <section class="wrap split help" id="help">
+      <h2>Getting started</h2>
+      <div>
+        <details><summary>How does the browser demo work?</summary><p>Choose a layout, start a series and tap the target to add hits. Select a hit to change its score or move it. Open Share to save a marked image. History is saved in this browser and disappears if you clear site data.</p></details>
+        <details><summary>How do I install the Android beta?</summary><p>On Android 7 or later, download the APK and open it. If prompted, allow installations from the browser you used. The <a href="https://github.com/mpakus/unvindictive.com/releases/tag/@TAG@">release page</a> includes a SHA-256 checksum.</p><p>If you used the early debug build, export any images you need before uninstalling it. That build uses a different signing key and uninstalling removes local history.</p></details>
+        <details><summary>Can I use it on iPhone or iPad?</summary><p>Yes, you can <a href="app/">try manual scoring in your browser</a>. There is no public iOS download yet.</p></details>
+        <details><summary>How do I check camera detection?</summary><p>Keep the phone still and align the full target in the frame. Start a series, wait for detection and add a dark dot to a light part of the paper. Check the result against the paper. Distance, lighting and overlapping marks can affect detection.</p></details>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>Unvindictive</span>
+    <a href="https://github.com/mpakus/unvindictive.com/blob/main/docs/privacy.md">Privacy policy</a>
+    <a href="mailto:renat@aomega.co">Support</a>
+    <a href="https://github.com/mpakus/unvindictive.com/releases">Releases</a>
+  </footer>
+</body>
+</html>

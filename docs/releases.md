@@ -44,6 +44,12 @@ The helper stores the original PEM as the `ASC_PRIVATE_KEY` secret and sets `ASC
 
 5. Push a new version tag. Xcode signs the archive during export and [uploads the build](https://developer.apple.com/help/app-store-connect/manage-builds/upload-builds/) to App Store Connect. After processing, open **TestFlight**, resolve any compliance questions and assign the build to testers. External testing may require Beta App Review. A successful upload alone does not grant tester access.
 
+## GitHub Pages
+
+The [Pages workflow](https://github.com/mpakus/unvindictive.com/actions/workflows/pages.yml) deploys the landing page and Flutter scoring demo on relevant changes to main, after tagged mobile runs and on manual request. It links the newest published APK that has a matching checksum, including prereleases. It never signs builds or accesses mobile credentials.
+
+Build locally with `rtk proxy bash tool/build-pages.sh v0.1.0-beta.1`. Serve the build directory over HTTP and open `/unvindictive.com/`. The Flutter entry point is `lib/main_web.dart`. Browser history uses local storage and the demo never requests a camera.
+
 ## Recovery
 
 If a job fails, inspect its Actions log. Retry only the failed jobs while their artifacts still exist. If Apple has already accepted the build, check its processing status first. Existing release assets are never overwritten automatically. For expired artifacts, a rejected binary or an already used build number, fix the issue and push a new version tag. Do not move a published tag. For a bad build, expire it in TestFlight and withdraw the affected APK from GitHub Releases. Ship the fix with a higher build number.

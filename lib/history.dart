@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
@@ -588,7 +589,7 @@ class _PreviewPageState extends State<_PreviewPage> {
       builder: (ctx) => AlertDialog(
         title: const Text('Delete this series?'),
         content: const Text(
-          'This will delete all images and markers in this series from your phone.',
+          'This will delete all images and markers in this series from this device.',
         ),
         actions: [
           TextButton(
@@ -619,6 +620,15 @@ class _PreviewPageState extends State<_PreviewPage> {
     setState(() => _sharing = true);
     Directory? temp;
     try {
+      if (kIsWeb) {
+        await SharePlus.instance.share(
+          ShareParams(
+            files: [XFile.fromData(png, mimeType: 'image/png')],
+            fileNameOverrides: ['unvindictive.png'],
+          ),
+        );
+        return;
+      }
       temp = await (await getTemporaryDirectory()).createTemp('unvindictive-');
       final file = await File(
         '${temp.path}/unvindictive.png',
@@ -743,7 +753,9 @@ class _PreviewPageState extends State<_PreviewPage> {
             child: Builder(
               builder: (button) => FilledButton.icon(
                 icon: const Icon(Icons.ios_share_rounded),
-                label: const Text('Share image'),
+                label: const Text(
+                  kIsWeb ? 'Share or download image' : 'Share image',
+                ),
                 onPressed: png == null || _sharing
                     ? null
                     : () => _share(button, png),

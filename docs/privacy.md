@@ -14,6 +14,10 @@ The app stores target settings, dates, hit positions, scores and available targe
 
 Only you choose whether to share a marked image. Review the preview before selecting a destination in the system share sheet. The receiving app or service handles its copy under its own privacy policy. Deleting a series does not remove copies you already shared.
 
+## Browser demo
+
+The browser demo uses manual input and does not request camera access. It stores series in local browser storage. Delete a series in History or clear site data to erase all demo records. Exported files remain wherever you save them. GitHub Pages hosts the website and receives normal web requests when you load it. The demo does not upload your series to GitHub.
+
 ## Contact
 
 For privacy questions, email renat@aomega.co. If you contact support, we receive your email address and the information you choose to send. We use it to respond to your request. You can ask us to delete the correspondence. Please leave out private target images.

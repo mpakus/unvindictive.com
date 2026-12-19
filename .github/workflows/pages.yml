@@ -1,0 +1,73 @@
+name: GitHub Pages
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'pages/**'
+      - 'web/**'
+      - 'lib/**'
+      - 'pubspec.*'
+      - 'docs/screenshots/**'
+      - 'docs/privacy.md'
+      - 'output/pdf/*.pdf'
+      - 'tool/build-pages.sh'
+      - '.github/actions/flutter/**'
+      - '.github/workflows/pages.yml'
+  workflow_run:
+    workflows: ['Mobile release']
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  site:
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || github.event.workflow_run.event == 'push')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/flutter
+      - run: flutter analyze --no-pub
+      - run: flutter test --no-pub
+      - name: Select the most recently published APK with a checksum
+        id: download
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" | jq -er '
+            map(select(.draft == false) |
+              .tag_name as $v | [.assets[].name] as $names |
+              select($names | index("Unvindictive-\($v).apk")) |
+              select($names | index("Unvindictive-\($v).apk.sha256"))) |
+            max_by(.published_at).tag_name')
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[a-zA-Z0-9.-]+)?$ ]]
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+      - run: bash tool/build-pages.sh "$TAG"
+        env:
+          TAG: ${{ steps.download.outputs.tag }}
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: build/unvindictive.com
+
+  deploy:
+    needs: site
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - id: publish
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

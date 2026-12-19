@@ -1,4 +1,6 @@
-# Unvindictive · Local beta 0.1.0 (1)
+# Unvindictive
+
+[Website](https://mpakus.github.io/unvindictive.com/) · [Try the scoring demo](https://mpakus.github.io/unvindictive.com/app/) · [Download Android releases](https://github.com/mpakus/unvindictive.com/releases)
 
 Unvindictive tracks visible hits on a stationary paper target, scores them and saves marked images for sharing. Mount one phone upright next to the shooter. At 10 m, the lens, lighting and contrast of the paper determine how much detail the camera can capture. This beta is ready for device testing.
 
@@ -11,15 +13,19 @@ Choose a target, mark hits, correct a score, preview a shareable image and revie
 <p align="center">
   <a href="docs/screenshots/new-series.png" title="Start a series"><img src="docs/screenshots/new-series.png" width="250" alt="New series with a 170 mm ring target and options to open the camera or try demo mode"></a>
   <a href="docs/screenshots/target-settings.png" title="Choose a target"><img src="docs/screenshots/target-settings.png" width="250" alt="Four-center layout with a 4.5 mm hole diameter and line touches enabled"></a>
-  <a href="docs/screenshots/demo-series.png" title="Track hits"><img src="docs/screenshots/demo-series.png" width="250" alt="Five numbered hits on a ring target with a total score of 38"></a>
+  <a href="docs/screenshots/demo-series.png" title="Track hits"><img src="docs/screenshots/demo-series.png" width="250" alt="Five numbered hits on a ring target with a total score of 39"></a>
   <a href="docs/screenshots/edit-hit.png" title="Edit a hit"><img src="docs/screenshots/edit-hit.png" width="250" alt="Editor for hit 3 with seven points selected and options to move or delete the marker"></a>
   <a href="docs/screenshots/share-preview.png" title="Preview before sharing"><img src="docs/screenshots/share-preview.png" width="250" alt="Annotated target ready to share as a full series or an individual hit"></a>
-  <a href="docs/screenshots/history.png" title="Review history"><img src="docs/screenshots/history.png" width="250" alt="Six saved demo series with target thumbnails, hit counts and scores"></a>
+  <a href="docs/screenshots/history.png" title="Review history"><img src="docs/screenshots/history.png" width="250" alt="Saved demo series with target thumbnails, hit counts and scores"></a>
 </p>
 
 ## Installation
 
 Tagged releases publish a signed Android APK to [GitHub Releases](https://github.com/mpakus/unvindictive.com/releases). The iOS build goes to TestFlight once the Apple team key and app record are configured. See [Release setup and recovery](docs/releases.md) for signing, tag formats and preview builds.
+
+### Browser
+
+Open the [web app](https://mpakus.github.io/unvindictive.com/app/) on a computer, iPhone, iPad or Android device. Choose a layout, select **Start a series** and tap the target. Review hits, save or share an image and reopen saved series from History. Clearing site data removes browser history. Camera detection runs in the native app.
 
 ### iPhone
 
@@ -34,14 +40,14 @@ Once signing is set up, double-click [Install-iPhone.command](tool/Install-iPhon
 
 ### Android
 
-Transfer the [universal APK](output/beta/Unvindictive-0.1.0-beta1.apk) from this Mac to the phone and open it. If Android asks for permission to install from this source, grant it only for a file you trust. The local APK is a build artifact and is excluded from Git.
+Download the signed universal APK from [Releases](https://github.com/mpakus/unvindictive.com/releases) and open it on your phone. If Android asks for permission to install from this source, grant it only for a file you trust.
 
-The app supports Android API 24 and later on arm64-v8a, armeabi-v7a and x86_64. This release uses a local debug signing key for testing. Updates over an existing install require the same key.
+The app supports Android API 24 and later on arm64-v8a, armeabi-v7a and x86_64. Export any training images you need before removing a local debug build. The public APK uses a different signing key and removing the debug build deletes local records.
 
 To install from this Mac over USB, connect one Android device with USB debugging enabled. See the [Android Debug Bridge guide](https://developer.android.com/tools/adb).
 
 ```sh
-rtk proxy /opt/homebrew/share/android-commandlinetools/platform-tools/adb install -r output/beta/Unvindictive-0.1.0-beta1.apk
+rtk proxy adb install -r Unvindictive-v0.1.0-beta.1.apk
 ```
 
 ## First test without shooting
@@ -81,4 +87,4 @@ The sheet check uses Poppler's `pdftoppm`. Regenerate the [practice sheets](tool
 
 The digital sheet check found eight of nine synthetic changes. Three of the eight required review. The missed dot fell on a black background near a thin light marking. This check measures behavior on digital images. Accuracy on real paper at 10 m remains unverified.
 
-Local checks passed for 32 tests and one iPhone simulator integration scenario. Physical cameras, sustained latency and heat, sharing to another app, and actual hole detection still need device testing. No build has been published to an app store.
+Local checks passed for 33 tests and one iPhone simulator integration scenario. Physical cameras, sustained latency and heat, sharing to another app, and actual hole detection still need device testing. No build has been published to an app store.
