@@ -233,16 +233,6 @@ class Logo extends StatelessWidget {
           fontWeight: FontWeight.w700,
         ),
       ),
-      SizedBox(width: 8),
-      Text(
-        'BETA',
-        style: TextStyle(
-          fontSize: 10,
-          letterSpacing: 1,
-          fontWeight: FontWeight.w800,
-          color: accent,
-        ),
-      ),
     ],
   );
 }

@@ -2,7 +2,7 @@
 
 Unvindictive tracks visible hits on a stationary paper target, scores them and saves marked images for sharing. Mount one phone upright next to the shooter. At 10 m, the lens, lighting and contrast of the paper determine how much detail the camera can capture. This beta is ready for device testing.
 
-[Development plan](tasks/plan.md) · [Task checklist](tasks/todo.md) · [Agent guide](AGENTS.md)
+[Development plan](tasks/plan.md) · [Task checklist](tasks/todo.md) · [Agent guide](AGENTS.md) · [Support](docs/support.md) · [Privacy policy](docs/privacy.md)
 
 ## Screenshots
 

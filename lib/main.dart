@@ -119,6 +119,14 @@ class _HomeState extends State<Home> {
       title: const FittedBox(child: Logo()),
       actions: [
         IconButton(
+          tooltip: 'Privacy policy',
+          icon: const Icon(Icons.privacy_tip_outlined),
+          onPressed: () => Navigator.push(
+            context,
+            MaterialPageRoute<void>(builder: (_) => const _PrivacyPage()),
+          ),
+        ),
+        IconButton(
           tooltip: 'History',
           onPressed: () => Navigator.push(
             context,
@@ -239,4 +247,57 @@ class _HomeState extends State<Home> {
   );
   String _mm(double value) =>
       value.toString().replaceFirst(RegExp(r'\.0$'), '');
+}
+
+class _PrivacyPage extends StatelessWidget {
+  const _PrivacyPage();
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: const Text('Privacy policy')),
+    body: SafeArea(
+      child: FutureBuilder<String>(
+        future: DefaultAssetBundle.of(context).loadString('docs/privacy.md'),
+        builder: (context, snapshot) {
+          if (snapshot.hasError) {
+            return const Center(
+              child: SelectableText(
+                'https://github.com/mpakus/unvindictive.com/blob/main/docs/privacy.md',
+              ),
+            );
+          }
+          if (!snapshot.hasData) {
+            return const Center(child: CircularProgressIndicator());
+          }
+          final paragraphs = snapshot.requireData.trim().split('\n\n').skip(1);
+          return Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 640),
+              child: ListView(
+                padding: const EdgeInsets.all(20),
+                children: [
+                  for (final text in paragraphs)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 16),
+                      child: text.startsWith('## ')
+                          ? Text(
+                              text.substring(3),
+                              style: Theme.of(context).textTheme.titleLarge,
+                            )
+                          : SelectableText(
+                              text,
+                              style: const TextStyle(
+                                height: 1.45,
+                                fontSize: 16,
+                              ),
+                            ),
+                    ),
+                ],
+              ),
+            ),
+          );
+        },
+      ),
+    ),
+  );
 }

@@ -52,6 +52,19 @@ Future<_Memory> _demo(
 }
 
 void main() {
+  testWidgets('Privacy policy is available offline before camera access', (
+    t,
+  ) async {
+    await t.pumpWidget(Unvindictive(store: _Memory()));
+    await t.pumpAndSettle();
+    await _tap(t, find.byTooltip('Privacy policy'));
+    expect(find.text('Camera access'), findsOneWidget);
+    expect(find.textContaining('without an account'), findsOneWidget);
+    await t.pageBack();
+    await t.pumpAndSettle();
+    expect(find.text('Open camera'), findsOneWidget);
+  });
+
   testWidgets(
     'Mark, correct, move, reset and recover saved series from history',
     (t) async {
