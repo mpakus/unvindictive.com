@@ -29,6 +29,8 @@ Keep a secure backup of the original key and password outside Git. The public AP
 
 ## TestFlight setup
 
+If the Apple environment is empty, the workflow checks the iOS archive and reports a skipped upload in the job summary. Partial credentials fail the upload. Android publication runs independently in either case.
+
 1. In [Certificates, Identifiers & Profiles](https://developer.apple.com/account/resources/identifiers/list), select the same team used for the app. Register an explicit App ID for `com.unvindictive.target` if needed. Note the ten-character Team ID in your membership details.
 2. In [App Store Connect](https://appstoreconnect.apple.com/apps), choose **Apps → + → New App**. Select iOS, Unvindictive, English (U.S.) and the matching bundle ID. Use a unique SKU such as `unvindictive-ios`. Resolve any pending Apple agreements as the account holder.
 3. In **Users and Access → Integrations → App Store Connect API → Team Keys**, request API access if needed. Use a dedicated [team key](https://developer.apple.com/help/app-store-connect/get-started/app-store-connect-api/) with permissions for provisioning, [cloud signing](https://developer.apple.com/help/account/certificates/cloud-managed-certificates/) and build uploads. Team keys can affect all apps in the team. Copy the Issuer ID. Download the .p8 file once and store it securely outside the checkout.
