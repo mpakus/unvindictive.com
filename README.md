@@ -1,6 +1,6 @@
 # Unvindictive
 
-[Website](https://mpakus.github.io/unvindictive.com/) · [Try the scoring demo](https://mpakus.github.io/unvindictive.com/app/) · [Download Android releases](https://github.com/mpakus/unvindictive.com/releases)
+[Website](https://mpakus.github.io/unvindictive.com/) · [Try the scoring demo](https://mpakus.github.io/unvindictive.com/app/) · [Download on the App Store](https://apps.apple.com/us/app/unvindictive/id6849673732) · [Download Android releases](https://github.com/mpakus/unvindictive.com/releases)
 
 Unvindictive tracks visible hits on a stationary paper target, scores them and saves marked images for sharing. Mount one phone upright next to the shooter. At 10 m, the lens, lighting and contrast of the paper determine how much detail the camera can capture. This beta is ready for device testing.
 
@@ -27,7 +27,11 @@ Tagged releases publish a signed Android APK to [GitHub Releases](https://github
 
 Open the [web app](https://mpakus.github.io/unvindictive.com/app/) on a computer, iPhone, iPad or Android device. Choose a layout, select **Start a series** and tap the target. Review hits, save or share an image and reopen saved series from History. Clearing site data removes browser history. Camera detection runs in the native app.
 
-### iPhone
+### iPhone and iPad
+
+[Download Unvindictive for free from the U.S. App Store](https://apps.apple.com/us/app/unvindictive/id6849673732).
+
+#### Install a local build on iPhone
 
 Requires iOS 15 or later. The local arm64 build is unsigned. Sign the project in Xcode to install it on your iPhone. See the [Flutter guide to pairing and code signing](https://docs.flutter.dev/platform-integration/ios/setup).
 
@@ -87,4 +91,4 @@ The sheet check uses Poppler's `pdftoppm`. Regenerate the [practice sheets](tool
 
 The digital sheet check found eight of nine synthetic changes. Three of the eight required review. The missed dot fell on a black background near a thin light marking. This check measures behavior on digital images. Accuracy on real paper at 10 m remains unverified.
 
-Local checks passed for 33 tests and one iPhone simulator integration scenario. Physical cameras, sustained latency and heat, sharing to another app, and actual hole detection still need device testing. No build has been published to an app store.
+Local checks passed for 33 tests and one iPhone simulator integration scenario. Physical cameras, sustained latency and heat, sharing to another app, and actual hole detection still need device testing.

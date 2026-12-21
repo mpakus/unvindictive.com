@@ -19,7 +19,7 @@ h1,h2 {font-weight:700; letter-spacing:-.071em; line-height:.99}
 h1 {font-size:clamp(59px,7.18vw,97px)}
 .intro>p {max-width:460px; font-size:clamp(18px,1.68vw,23px); color:var(--muted); margin-top:26px; line-height:1.45; letter-spacing:-.02em}
 .actions {gap:12px; margin-top:34px; flex-wrap:wrap}
-.button {padding:15px 22px; gap:9px; justify-content:center; font-size:17px; letter-spacing:-.025em; font-weight:600; border:1.5px solid var(--ink); border-radius:14px; min-height:56px}
+.button {padding:15px 19px; gap:9px; justify-content:center; font-size:17px; letter-spacing:-.025em; font-weight:600; border:1.5px solid var(--ink); border-radius:14px; min-height:56px}
 .button svg {width:23px; height:23px}
 .button:hover {background:#e9eade}
 .primary {background:var(--ink); color:var(--paper)}
@@ -58,7 +58,13 @@ details[open] summary:after {content:"−"}
 .help p {max-width:54ch; margin:0 0 20px; color:var(--muted)}
 footer {border-top:1px solid var(--rule); gap:26px; padding:30px 0 40px; font-size:15px}
 footer span {font-weight:700; margin-right:auto}
+@media (max-width:1199px) {
+  .actions {max-width:390px}
+  .button {flex:1 0 auto}
+  .primary {flex-basis:100%}
+}
 @media (max-width:1000px) {
+  .actions {max-width:360px}
   .button {padding:12px 15px; min-height:50px; font-size:16px}
   .button svg {width:20px}
   .intro>p {max-width:360px}
@@ -74,7 +80,7 @@ footer span {font-weight:700; margin-right:auto}
   .intro {padding-bottom:48px}
   .intro>p {margin-inline:auto; margin-top:19px; max-width:430px}
   .intro>.note {max-width:338px}
-  .actions {justify-content:center; margin-top:24px}
+  .actions {margin:24px auto 0}
   .stage {max-width:456px; margin:auto}
   .phone {width:min(60%,243px)}
   .disc {width:min(114%,510px)}
@@ -85,7 +91,7 @@ footer span {font-weight:700; margin-right:auto}
 }
 @media (max-width:540px) {
   nav a:first-child,footer span {display:none}
-  .button {padding:12px 13px; font-size:15px; gap:5px; flex-grow:1}
+  .button {padding:12px 13px; font-size:15px; gap:5px}
   .actions {gap:8px}
   .files img {width:48px; height:auto}
   .files strong,.files small {font-size:13px}
