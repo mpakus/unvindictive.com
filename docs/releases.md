@@ -48,7 +48,9 @@ The helper stores the original PEM as the `ASC_PRIVATE_KEY` secret and sets `ASC
 
 The [Pages workflow](https://github.com/mpakus/unvindictive.com/actions/workflows/pages.yml) deploys the landing page and Flutter scoring demo on relevant changes to main, after tagged mobile runs and on manual request. It links the newest published APK that has a matching checksum, including prereleases. It never signs builds or accesses mobile credentials.
 
-Build locally with `rtk proxy bash tool/build-pages.sh v0.1.0-beta.1`. Serve the build directory over HTTP and open `/unvindictive.com/`. The Flutter entry point is `lib/main_web.dart`. Browser history uses local storage and the demo never requests a camera.
+Build locally with `rtk proxy bash tool/build-pages.sh v0.1.0-beta.1`. Serve the build directory over HTTP and open `/unvindictive.com/`, or serve `build/unvindictive.com` at the root to mirror the custom domain. Keep demo assets relative so both paths work.
+
+The build uses Python 3.9+ to render `docs/privacy.md` as `privacy.html`. Keep the policy in plain paragraphs and second-level headings for the offline app. The site and demo share `web/consent.js`. The demo in `lib/main_web.dart` keeps history in memory unless the visitor allows saving. Verify both choices, reload the demo and check that turning saving off leaves previously saved records intact.
 
 ## Recovery
 

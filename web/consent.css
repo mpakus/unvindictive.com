@@ -1,0 +1,49 @@
+.cookie-settings {
+  padding:6px 0;
+  background:none;
+  border:0;
+  color:inherit;
+  font:inherit;
+  cursor:pointer;
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+.consent {
+  position:sticky;
+  inset:auto 0 max(16px, env(safe-area-inset-bottom));
+  z-index:10;
+  box-sizing:border-box;
+  margin:0 auto 16px;
+  width:min(900px, 94%);
+  max-width:none;
+  max-height:80vh;
+  overflow:auto;
+  border:1px solid #414c58;
+  border-radius:20px;
+  padding:22px 54px 22px 24px;
+  font:16px/1.45 "Helvetica Neue",Helvetica,Arial,sans-serif;
+  background:#10151c;
+  color:#f9f8f1;
+  box-shadow:0 10px 40px #0a101633;
+}
+.consent[open] {display:flex; align-items:center; gap:24px}
+.consent:modal {position:fixed; inset:0; margin:auto}
+#demo ~ .consent:not(:modal) {position:relative; inset:auto; flex-shrink:0; max-height:45vh; margin-block:6px}
+.consent::backdrop {background:#10151c66}
+.consent h2 {margin:0; font-size:21px; line-height:1.2; letter-spacing:-.025em}
+.consent p {margin:6px 0 0; color:#d0d6de}
+.consent .current:empty {display:none}
+.consent a,.consent .current {color:#c1f75c; text-underline-offset:3px}
+.consent a {white-space:nowrap}
+.consent button {font:inherit; cursor:pointer; color:inherit; background:none}
+.consent .dismiss {position:absolute; right:4px; top:4px; width:44px; height:44px; font-size:26px; border:0}
+.consent .options:not([hidden]) {display:flex; gap:10px; flex-shrink:0}
+.consent .options button {border:1px solid #bec7d0; border-radius:12px; padding:10px 16px; font-weight:600; min-height:46px}
+.consent .options button:hover {background:#f9f8f1; color:#10151c}
+.consent :focus-visible {outline:3px solid #c1f75c; outline-offset:2px}
+@media (max-width:800px) {
+  .consent[open] {display:block; width:min(480px,94%); padding:18px; font-size:15px}
+  .consent h2 {margin-right:30px}
+  .consent .options {margin-top:16px; flex-wrap:wrap}
+  .consent .options button {flex:1 0 auto; padding-inline:10px}
+}

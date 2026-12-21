@@ -60,6 +60,13 @@ void main() {
     await _tap(t, find.byTooltip('Privacy policy'));
     expect(find.text('Camera access'), findsOneWidget);
     expect(find.textContaining('without an account'), findsOneWidget);
+    final cookies = find.text('Cookies and browser storage');
+    await t.scrollUntilVisible(
+      cookies,
+      250,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(cookies, findsOneWidget);
     await t.pageBack();
     await t.pumpAndSettle();
     expect(find.text('Open camera'), findsOneWidget);

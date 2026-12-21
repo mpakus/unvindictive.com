@@ -25,7 +25,9 @@ Tagged releases publish a signed Android APK to [GitHub Releases](https://github
 
 ### Browser
 
-Open the [web app](https://mpakus.github.io/unvindictive.com/app/) on a computer, iPhone, iPad or Android device. Choose a layout, select **Start a series** and tap the target. Review hits, save or share an image and reopen saved series from History. Clearing site data removes browser history. Camera detection runs in the native app.
+Open the [web app](https://mpakus.github.io/unvindictive.com/app/) on a computer, iPhone, iPad or Android device. Choose a layout, select **Start a series** and tap the target. Review hits and save or share an image. Camera detection runs in the native app.
+
+By default, demo history lasts until you leave or reload the page. Choose **Allow saving** in **Cookie settings** to keep series between visits in this browser. Turning saving off preserves earlier records and hides them until you enable it again. Clearing site data removes your choice and saved demo history. Read the [website privacy policy](https://unvindictive.com/privacy.html).
 
 ### iPhone and iPad
 
@@ -80,6 +82,7 @@ The local setup uses Flutter 3.47.0, Dart 3.13.0, Xcode 27.3, Android SDK 36 and
 rtk proxy flutter pub get
 rtk proxy flutter analyze
 rtk proxy flutter test
+rtk proxy flutter test --platform chrome test/browser_history_test.dart
 rtk proxy dart run tool/check_sheets.dart
 rtk proxy flutter test -d SIMULATOR_ID integration_test/beta_test.dart
 rtk proxy flutter build apk --release

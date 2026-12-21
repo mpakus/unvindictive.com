@@ -8,6 +8,8 @@
   <meta name="theme-color" content="#f9f8f1">
   <link rel="icon" href="icon.png">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="app/consent.css">
+  <script src="app/consent.js" defer></script>
   <script src="gallery.js" defer></script>
 </head>
 <body>
@@ -60,7 +62,8 @@
     <section class="wrap split help" id="help">
       <h2>Getting started</h2>
       <div>
-        <details><summary>How does the browser demo work?</summary><p>Choose a layout, start a series and tap the target to add hits. Select a hit to change its score or move it. Open Share to save a marked image. History is saved in this browser and disappears if you clear site data.</p></details>
+        <details><summary>How does the browser demo work?</summary><p>Choose a layout, start a series and tap the target to add hits. Select a hit to change its score or move it. Open Share to save a marked image. Allow saving in Cookie settings to keep your history between visits.</p></details>
+        <details><summary>What does this site store?</summary><p>We use no tracking cookies. This browser remembers your storage choice. The demo saves your scores between visits only if you allow it. Read the <a href="privacy.html">privacy policy</a> for details on storage, sharing and deletion.</p></details>
         <details><summary>How do I install the Android beta?</summary><p>On Android 7 or later, download the APK and open it. If prompted, allow installations from the browser you used. The <a href="https://github.com/mpakus/unvindictive.com/releases/tag/@TAG@">release page</a> includes a SHA-256 checksum.</p><p>If you used the early debug build, export any images you need before uninstalling it. That build uses a different signing key and uninstalling removes local history.</p></details>
         <details><summary>Can I use it on iPhone or iPad?</summary><p><a href="https://apps.apple.com/us/app/unvindictive/id6849673732">Download Unvindictive for free from the U.S. App Store</a> to track hits with your camera. You can also <a href="app/">try manual scoring in your browser</a>.</p></details>
         <details><summary>How do I check camera detection?</summary><p>Keep the phone still and align the full target in the frame. Start a series, wait for detection and add a dark dot to a light part of the paper. Check the result against the paper. Distance, lighting and overlapping marks can affect detection.</p></details>
@@ -69,7 +72,8 @@
   </main>
   <footer class="wrap">
     <span>Unvindictive</span>
-    <a href="https://github.com/mpakus/unvindictive.com/blob/main/docs/privacy.md">Privacy policy</a>
+    <a href="privacy.html">Privacy policy</a>
+    <button type="button" class="cookie-settings" hidden>Cookie settings</button>
     <a href="mailto:renat@aomega.co">Support</a>
     <a href="https://github.com/mpakus/unvindictive.com/releases">Releases</a>
   </footer>

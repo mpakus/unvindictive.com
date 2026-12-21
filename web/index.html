@@ -1,22 +1,28 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <base href="$FLUTTER_BASE_HREF">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#10151c">
   <link rel="icon" href="../icon.png">
+  <link rel="stylesheet" href="consent.css">
+  <script src="consent.js" defer></script>
   <title>Scoring demo · Unvindictive</title>
   <style>
     html,body{margin:0;height:100%;background:#0b1016;color:#f9f7ef;font:16px system-ui,sans-serif}
     body{display:flex;flex-direction:column;max-width:700px;margin:auto;background:#10151c}
-    a{display:block;width:fit-content;padding:12px 18px;color:#c1f75c;text-decoration:none;font-size:14px}
+    nav{display:flex;align-items:center;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;padding:6px 16px;color:#c1f75c;font-size:14px}
+    nav a{padding-block:7px;color:inherit;text-underline-offset:3px}
     #demo{flex:1;min-height:0;position:relative}
     #loading{position:absolute;inset:36% 0 auto;text-align:center}
   </style>
 </head>
 <body>
-  <a href="../">← Back to the website</a>
+  <nav aria-label="Website">
+    <a href="../">← Home</a>
+    <a href="../privacy.html" target="_blank" rel="noopener">Privacy policy</a>
+    <button type="button" class="cookie-settings" hidden>Cookie settings</button>
+  </nav>
   <main id="demo"><p id="loading" role="status">Loading the scoring demo…</p></main>
   <noscript>Enable JavaScript to try the demo.</noscript>
   <script src="flutter_bootstrap.js" async></script>

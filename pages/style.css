@@ -36,8 +36,8 @@ main {overflow:clip}
 .phone img {display:block; width:100%; height:auto}
 figcaption {justify-content:center; gap:6px; margin-top:clamp(38px,4.5vw,62px); font-size:16px; font-weight:600; letter-spacing:-.02em}
 #caption {min-width:159px; text-align:center}
-button {background:none; color:inherit; font-size:23px; width:45px; height:45px; border-radius:50%; border:1px solid #aeb5ab; cursor:pointer}
-button:hover {background:white}
+figcaption button {background:none; color:inherit; font-size:23px; width:45px; height:45px; border-radius:50%; border:1px solid #aeb5ab; cursor:pointer}
+figcaption button:hover {background:white}
 .split {display:grid; grid-template-columns:1fr 1.14fr; gap:6%; padding-block:86px}
 .paper {background:var(--ink); color:var(--paper)}
 .paper .wrap {align-items:center}
@@ -56,8 +56,14 @@ summary::-webkit-details-marker {display:none}
 summary:after {content:"+"; font-size:25px; font-weight:400}
 details[open] summary:after {content:"−"}
 .help p {max-width:54ch; margin:0 0 20px; color:var(--muted)}
-footer {border-top:1px solid var(--rule); gap:26px; padding:30px 0 40px; font-size:15px}
+footer {border-top:1px solid var(--rule); gap:10px 26px; padding:30px 0 40px; font-size:15px; flex-wrap:wrap}
 footer span {font-weight:700; margin-right:auto}
+.policy {max-width:710px; padding-block:clamp(40px,6vw,80px)}
+.policy h1 {font-size:clamp(44px,7vw,76px); margin-bottom:24px}
+.policy h2 {font-size:clamp(23px,4vw,31px); line-height:1.15; letter-spacing:-.04em; margin:38px 0 12px}
+.policy p {color:var(--muted); margin-block:14px; line-height:1.6}
+.policy a,.policy button {color:var(--ink); font-weight:600}
+.policy .choices {background:#e8f4cf; padding:16px 20px; border-radius:14px; margin-top:24px}
 @media (max-width:1199px) {
   .actions {max-width:390px}
   .button {flex:1 0 auto}
@@ -95,7 +101,7 @@ footer span {font-weight:700; margin-right:auto}
   .actions {gap:8px}
   .files img {width:48px; height:auto}
   .files strong,.files small {font-size:13px}
-  footer {justify-content:space-between; flex-wrap:wrap; gap:8px}
+  footer {justify-content:space-between; gap:8px 18px}
   .intro>p:not(.note) {font-size:17px}
 }
 @media (max-width:374px) {

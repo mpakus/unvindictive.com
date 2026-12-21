@@ -230,7 +230,7 @@ class _HomeState extends State<Home> {
                       ),
                       const SizedBox(height: 12),
                       const Text(
-                        'Tap to mark hits. History stays in this browser. Camera detection is available in the mobile app.',
+                        'Tap to mark hits. Use Cookie settings to keep history between visits. Camera detection is available in the mobile app.',
                         textAlign: TextAlign.center,
                         style: TextStyle(color: muted),
                       ),
