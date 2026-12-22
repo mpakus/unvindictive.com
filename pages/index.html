@@ -7,10 +7,10 @@
   <meta name="description" content="Score paper targets with your phone’s camera or try manual scoring in your browser. Download practice sheets and 3D print the Upright 90° phone stand.">
   <meta name="theme-color" content="#f9f8f1">
   <link rel="icon" href="icon.png">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
   <link rel="stylesheet" href="app/consent.css">
   <script src="app/consent.js" defer></script>
-  <script src="gallery.js" defer></script>
+  <script src="gallery.js?v=2" defer></script>
 </head>
 <body>
   <header class="wrap site-header">
@@ -66,30 +66,43 @@
         <p>This 3D-printed stand keeps your phone upright while Unvindictive tracks hits on paper. It fits flat-backed phones <strong>8–14&nbsp;mm thick</strong>, including the case.</p>
       </div>
       <figure class="stand-gallery" aria-label="Upright 90° renders and photos">
-        <a class="stand-view" href="upright90/detail.webp" aria-live="polite">
-          <img src="upright90/detail.webp" alt="An orange wedge holds the phone against the graphite base" width="1600" height="1200" loading="lazy">
-        </a>
-        <div class="stand-thumbs">
-          <a href="upright90/detail.webp" aria-current="true"><img src="upright90/detail.webp" alt="An orange wedge holds the phone against the graphite base" loading="lazy"></a>
-          <a href="upright90/parts.webp"><img src="upright90/parts.webp" alt="The base and wedge before assembly" loading="lazy"></a>
-          <a href="upright90/profile.webp"><img src="upright90/profile.webp" alt="Side view showing the phone at 90° to the base" loading="lazy"></a>
-          <a href="upright90/print.webp"><img src="upright90/print.webp" alt="Yellow base and red wedge on the printer bed" loading="lazy"></a>
-          <a href="upright90/front.webp"><img src="upright90/front.webp" alt="A phone in its case held upright by the printed red wedge" loading="lazy"></a>
-          <a href="upright90/rear.webp"><img src="upright90/rear.webp" alt="Rear view of the printed stand with the camera lenses clear" loading="lazy"></a>
-        </div>
+        <a href="upright90/detail.webp"><img src="upright90/detail-thumb.webp" width="180" height="180" alt="An orange wedge holds the phone against the graphite base" loading="lazy"></a>
+        <a href="upright90/parts.webp"><img src="upright90/parts-thumb.webp" width="180" height="180" alt="The base and wedge before assembly" loading="lazy"></a>
+        <a href="upright90/profile.webp"><img src="upright90/profile-thumb.webp" width="180" height="180" alt="Side view showing the phone at 90° to the base" loading="lazy"></a>
+        <a href="upright90/print.webp"><img src="upright90/print-thumb.webp" width="180" height="180" alt="Yellow base and red wedge on the printer bed" loading="lazy"></a>
+        <a href="upright90/front.webp"><img src="upright90/front-thumb.webp" width="180" height="180" alt="A phone in its case held upright by the printed red wedge" loading="lazy"></a>
+        <a href="upright90/rear.webp"><img src="upright90/rear-thumb.webp" width="180" height="180" alt="Rear view of the printed stand with the camera lenses clear" loading="lazy"></a>
       </figure>
       <div>
-        <h3>Download the print files</h3>
-        <p>Both Bambu Studio projects include the base and wedge for a Bambu Lab P2S. They use PLA, a 0.4 mm nozzle, 0.20 mm layers and no supports.</p>
-        <div class="files">
-          <a href="upright90/Upright90-Plate.3mf" download><span>Single color<small>2 walls, 15% grid infill</small></span><strong>3MF ↓</strong></a>
-          <a href="upright90/Upright90-P2S-AMS.3mf" download><span>Two colors with AMS<small>3 walls, 15% gyroid infill</small></span><strong>3MF ↓</strong></a>
+        <h3>Download for Bambu Lab P2S</h3>
+        <div class="stand-downloads">
+          <a href="upright90/Upright90-Plate.3mf" download>
+            <span>Single color<small>3MF · 249 KB</small></span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path id="download" d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+          </a>
+          <a href="upright90/Upright90-P2S-AMS.3mf" download>
+            <span>Two-color AMS<small>3MF · 571 KB</small></span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#download"/></svg>
+          </a>
         </div>
-        <p>For AMS, keep the original spacing on the plate. Print by object, starting with the wedge.</p>
-        <h3>Fit your phone</h3>
-        <p>Rest the phone against the back support. With the flat face of the wedge against the screen, slide the narrow end to the right until the phone sits snugly.</p>
+        <details>
+          <summary>Print settings</summary>
+          <p>Both Bambu Studio projects include the base and wedge. Use PLA, a 0.4 mm nozzle, 0.20 mm layers and no supports.</p>
+          <p>The single-color profile uses 2 walls and 15% grid infill. The AMS profile uses 3 walls and 15% gyroid infill. For AMS, keep the original spacing on the plate and print by object, starting with the wedge.</p>
+        </details>
+        <details>
+          <summary>How to fit your phone</summary>
+          <p>Rest the phone against the back support. With the flat face of the wedge against the screen, slide the narrow end to the right until the phone sits snugly.</p>
+        </details>
       </div>
     </section>
+    <dialog class="stand-viewer" aria-label="Upright 90° gallery">
+      <button type="button" class="close" aria-label="Close gallery">×</button>
+      <img alt="">
+      <button type="button" class="previous" aria-label="Previous image">←</button>
+      <span role="status"></span>
+      <button type="button" class="next" aria-label="Next image">→</button>
+    </dialog>
     <section class="wrap split help" id="help">
       <h2>Getting started</h2>
       <div>

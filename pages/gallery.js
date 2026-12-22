@@ -19,16 +19,39 @@ function advance(direction) {
 document.querySelector("#prev").onclick = () => advance(-1);
 document.querySelector("#next").onclick = () => advance(1);
 
-const standView = document.querySelector(".stand-view");
-const thumbnails = document.querySelectorAll(".stand-thumbs a");
-for (const thumbnail of thumbnails) {
-  thumbnail.onclick = (event) => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    for (const link of thumbnails) link.removeAttribute("aria-current");
-    thumbnail.setAttribute("aria-current", "true");
-    standView.href = thumbnail.href;
-    standView.querySelector("img").src = thumbnail.href;
-    standView.querySelector("img").alt = thumbnail.querySelector("img").alt;
+const viewer = document.querySelector(".stand-viewer");
+if (viewer?.showModal) {
+  const thumbnails = document.querySelectorAll(".stand-gallery a");
+  const photo = viewer.querySelector("img");
+  const counter = viewer.querySelector("[role=status]");
+  let index = 0;
+
+  function showImage(position) {
+    index = (position + thumbnails.length) % thumbnails.length;
+    const link = thumbnails[index];
+    photo.src = link.href;
+    photo.alt = link.querySelector("img").alt;
+    counter.textContent = (index + 1) + " / " + thumbnails.length;
+  }
+
+  thumbnails.forEach((link, position) => {
+    link.setAttribute("aria-haspopup", "dialog");
+    link.onclick = (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      showImage(position);
+      viewer.showModal();
+    };
+  });
+  viewer.querySelector(".previous").onclick = () => showImage(index - 1);
+  viewer.querySelector(".next").onclick = () => showImage(index + 1);
+  viewer.querySelector(".close").onclick = () => viewer.close();
+  viewer.onclick = (event) => {
+    if (event.target === viewer) viewer.close();
+  };
+  viewer.onkeydown = (event) => {
+    if (event.key === "Escape") event.stopPropagation();
+    if (event.key === "ArrowLeft") showImage(index - 1);
+    if (event.key === "ArrowRight") showImage(index + 1);
   };
 }
