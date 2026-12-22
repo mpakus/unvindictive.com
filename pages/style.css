@@ -11,6 +11,7 @@ header {justify-content:space-between; height:94px; border-bottom:1px solid var(
 .brand img {border-radius:12px}
 nav {gap:38px; font-size:16px; font-weight:500}
 nav a:hover {text-decoration:underline}
+.new {margin-left:3px; padding:3px 7px; background:var(--lime); border-radius:6px; font-size:13px; font-weight:600}
 .repo span {margin-left:3px}
 .hero {display:grid; grid-template-columns:1.12fr 1fr; align-items:center; padding-block:clamp(46px,5.3vw,82px) 36px}
 .intro {position:relative; z-index:1; padding-bottom:62px}
@@ -45,10 +46,30 @@ h2 {font-size:clamp(40px,4.4vw,64px)}
 .paper p,.help p {max-width:420px; margin-top:20px}
 .paper p {color:#c1c9d0}
 .files a {display:flex; gap:22px; align-items:center; padding-block:22px; font-weight:600; font-size:22px; letter-spacing:-.035em}
-.files a+a {border-top:1px solid #43505c}
-.files a:hover span {color:var(--lime)}
-.files strong {font-size:16px; color:var(--lime); margin-left:auto}
-.files small {display:block; font-size:15px; font-weight:400; color:#c1c9d0; letter-spacing:0}
+.files a+a {border-top:1px solid var(--rule)}
+.paper .files a+a {border-color:#43505c}
+.paper .files a:hover span {color:var(--lime)}
+.files strong {font-size:16px; color:var(--lime); margin-left:auto; white-space:nowrap}
+.files small {display:block; font-size:15px; font-weight:400; color:var(--muted); letter-spacing:0}
+.paper .files small {color:#c1c9d0}
+.stand {display:grid; grid-template-columns:1.14fr 1fr; column-gap:6%; align-items:center; padding-block:86px; border-bottom:1px solid var(--rule)}
+.stand h3 {font-size:22px; letter-spacing:-.04em; margin:24px 0 0}
+.stand p {margin-top:8px; color:var(--muted)}
+.stand h2+p {margin-top:20px; font-size:19px; line-height:1.45; letter-spacing:-.015em}
+.stand p strong {color:var(--ink)}
+.stand .files {margin:18px 0 12px; border-block:1px solid var(--rule)}
+.stand .files a {padding-block:14px; gap:8px}
+.stand .files strong {padding:8px 14px; border-radius:10px; background:var(--ink)}
+.stand .files a:hover strong {background:var(--lime); color:var(--ink)}
+.stand-gallery {grid-column:1; grid-row:1 / 3; min-width:0}
+.stand-view {display:block; border-radius:18px; background:var(--ink); cursor:zoom-in}
+.stand-view img {display:block; border-radius:inherit; width:100%; height:auto; aspect-ratio:4/3; object-fit:contain}
+.stand-thumbs {display:grid; grid-template-columns:repeat(6,1fr); gap:clamp(8px,1vw,16px); margin-top:16px}
+.stand-thumbs a {border-radius:9px; outline-offset:3px}
+.stand-thumbs a:hover {outline:2px solid var(--muted)}
+.stand-thumbs [aria-current]:not(:focus-visible) {outline:2px solid var(--ink)}
+.stand-thumbs a:focus-visible {outline:3px solid #2782f8}
+.stand-thumbs img {display:block; width:100%; aspect-ratio:1; object-fit:cover; border-radius:inherit}
 details {border-bottom:1px solid var(--rule)}
 details:first-child {border-top:1px solid var(--rule)}
 summary {display:flex; gap:14px; align-items:center; justify-content:space-between; cursor:pointer; list-style:none; font-size:19px; font-weight:600; letter-spacing:-.018em; padding-block:20px}
@@ -69,6 +90,12 @@ footer span {font-weight:700; margin-right:auto}
   .button {flex:1 0 auto}
   .primary {flex-basis:100%}
 }
+@media (min-width:831px) and (max-width:1159px) {
+  .stand {grid-template-columns:1fr 1fr; gap:24px 5%}
+  .stand-gallery {grid-row:2}
+  .stand>div:last-child {grid-column:2; grid-row:1 / 3}
+  .stand h3:first-child {margin:0}
+}
 @media (max-width:1000px) {
   .actions {max-width:360px}
   .button {padding:12px 15px; min-height:50px; font-size:16px}
@@ -80,7 +107,6 @@ footer span {font-weight:700; margin-right:auto}
   .brand {font-size:22px}
   .brand img {width:35px; height:35px; border-radius:10px}
   nav {gap:22px}
-  nav a:nth-child(2) {display:none}
   .hero {display:block; text-align:center; padding-top:54px}
   h1 {font-size:clamp(45px,12.6vw,85px)}
   .intro {padding-bottom:48px}
@@ -92,11 +118,21 @@ footer span {font-weight:700; margin-right:auto}
   .disc {width:min(114%,510px)}
   figcaption {margin-top:44px}
   .split {grid-template-columns:1fr; gap:30px; padding-block:54px}
+  .stand {grid-template-columns:1fr; padding-block:54px; max-width:600px}
+  .stand-gallery {grid-row:auto; margin-top:24px}
   .paper p {max-width:46ch}
   .files a {padding-block:17px; gap:16px; font-size:20px}
 }
+@media (max-width:650px) {
+  .site-header {height:auto; padding-top:16px; flex-direction:column; gap:6px}
+  nav {width:100%; justify-content:space-between; gap:0 10px; flex-wrap:wrap; font-size:15px}
+  nav a {padding-block:12px}
+  .new {display:none}
+}
 @media (max-width:540px) {
-  nav a:first-child,footer span {display:none}
+  footer span {display:none}
+  .stand h2+p {font-size:17px}
+  .stand .files strong {padding:8px 10px}
   .button {padding:12px 13px; font-size:15px; gap:5px}
   .actions {gap:8px}
   .files img {width:48px; height:auto}
@@ -105,6 +141,8 @@ footer span {font-weight:700; margin-right:auto}
   .intro>p:not(.note) {font-size:17px}
 }
 @media (max-width:374px) {
+  nav {font-size:14px}
+  .repo span {display:none}
   .actions a {width:100%}
   .files a {font-size:17px}
 }

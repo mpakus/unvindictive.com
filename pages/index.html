@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Unvindictive · Paper target scoring</title>
-  <meta name="description" content="Keep score on paper targets. Try manual scoring in your browser, print practice sheets or use the camera on iPhone, iPad or Android.">
+  <meta name="description" content="Score paper targets with your phone’s camera or try manual scoring in your browser. Download practice sheets and 3D print the Upright 90° phone stand.">
   <meta name="theme-color" content="#f9f8f1">
   <link rel="icon" href="icon.png">
   <link rel="stylesheet" href="style.css">
@@ -13,10 +13,11 @@
   <script src="gallery.js" defer></script>
 </head>
 <body>
-  <header class="wrap">
+  <header class="wrap site-header">
     <a class="brand" href="./"><img src="icon.png" width="42" height="42" alt="">Unvindictive</a>
     <nav aria-label="Main">
       <a href="#print">Print targets</a>
+      <a href="#upright90">Phone stand <span class="new">New</span></a>
       <a href="#help">Help</a>
       <a href="https://github.com/mpakus/unvindictive.com" class="repo">GitHub <span aria-hidden="true">↗</span></a>
     </nav>
@@ -57,6 +58,36 @@
           <a href="training-sheets.pdf"><img src="targets.png" alt="" width="64" height="90" loading="lazy"><span>Practice targets<small>Rings, four centers and zones</small></span><strong>PDF ↓</strong></a>
           <a href="camera-test-10m.pdf"><img src="camera.png" alt="" width="64" height="90" loading="lazy"><span>Camera test<small>Check visibility at 10 m</small></span><strong>PDF ↓</strong></a>
         </div>
+      </div>
+    </section>
+    <section class="wrap stand" id="upright90" aria-labelledby="stand-title">
+      <div>
+        <h2 id="stand-title">Meet Upright 90°</h2>
+        <p>This 3D-printed stand keeps your phone upright while Unvindictive tracks hits on paper. It fits flat-backed phones <strong>8–14&nbsp;mm thick</strong>, including the case.</p>
+      </div>
+      <figure class="stand-gallery" aria-label="Upright 90° renders and photos">
+        <a class="stand-view" href="upright90/detail.webp" aria-live="polite">
+          <img src="upright90/detail.webp" alt="An orange wedge holds the phone against the graphite base" width="1600" height="1200" loading="lazy">
+        </a>
+        <div class="stand-thumbs">
+          <a href="upright90/detail.webp" aria-current="true"><img src="upright90/detail.webp" alt="An orange wedge holds the phone against the graphite base" loading="lazy"></a>
+          <a href="upright90/parts.webp"><img src="upright90/parts.webp" alt="The base and wedge before assembly" loading="lazy"></a>
+          <a href="upright90/profile.webp"><img src="upright90/profile.webp" alt="Side view showing the phone at 90° to the base" loading="lazy"></a>
+          <a href="upright90/print.webp"><img src="upright90/print.webp" alt="Yellow base and red wedge on the printer bed" loading="lazy"></a>
+          <a href="upright90/front.webp"><img src="upright90/front.webp" alt="A phone in its case held upright by the printed red wedge" loading="lazy"></a>
+          <a href="upright90/rear.webp"><img src="upright90/rear.webp" alt="Rear view of the printed stand with the camera lenses clear" loading="lazy"></a>
+        </div>
+      </figure>
+      <div>
+        <h3>Download the print files</h3>
+        <p>Both Bambu Studio projects include the base and wedge for a Bambu Lab P2S. They use PLA, a 0.4 mm nozzle, 0.20 mm layers and no supports.</p>
+        <div class="files">
+          <a href="upright90/Upright90-Plate.3mf" download><span>Single color<small>2 walls, 15% grid infill</small></span><strong>3MF ↓</strong></a>
+          <a href="upright90/Upright90-P2S-AMS.3mf" download><span>Two colors with AMS<small>3 walls, 15% gyroid infill</small></span><strong>3MF ↓</strong></a>
+        </div>
+        <p>For AMS, keep the original spacing on the plate. Print by object, starting with the wedge.</p>
+        <h3>Fit your phone</h3>
+        <p>Rest the phone against the back support. With the flat face of the wedge against the screen, slide the narrow end to the right until the phone sits snugly.</p>
       </div>
     </section>
     <section class="wrap split help" id="help">

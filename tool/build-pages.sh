@@ -6,9 +6,10 @@ tag=${1:?Pass a published version tag}
 [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[a-zA-Z0-9.-]+)?$ ]] || exit 1
 flutter build web --target lib/main_web.dart --release --no-web-resources-cdn
 out=build/unvindictive.com
-mkdir -p "$out/app" "$out/screenshots"
+mkdir -p "$out/app" "$out/screenshots" "$out/upright90"
 cp -R build/web/. "$out/app/"
 cp pages/*.css pages/*.js pages/*.png "$out/"
+cp pages/upright90/*.webp pages/upright90/*.3mf "$out/upright90/"
 cp docs/screenshots/*.png "$out/screenshots/"
 cp ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-60x60@3x.png "$out/icon.png"
 cp output/pdf/training-sheets.pdf output/pdf/camera-test-10m.pdf "$out/"

@@ -6,6 +6,10 @@ Unvindictive tracks visible hits on a stationary paper target, scores them and s
 
 [Development plan](tasks/plan.md) · [Task checklist](tasks/todo.md) · [Agent guide](AGENTS.md) · [Support](docs/support.md) · [Privacy policy](docs/privacy.md)
 
+## 3D print a phone stand
+
+[Upright 90°](https://unvindictive.com/#upright90) holds a flat-backed phone 8–14 mm thick, including its case. See the photos and fitting instructions on the website. Both Bambu Lab P2S projects include the base and sliding wedge. Download the [single-color plate](https://unvindictive.com/upright90/Upright90-Plate.3mf) or the [two-color AMS project](https://unvindictive.com/upright90/Upright90-P2S-AMS.3mf).
+
 ## Screenshots
 
 Choose a target, mark hits, correct a score, preview a shareable image and review past series. These screenshots use demo data on an iPhone 17 Pro simulator. Select any image to see it at full size.

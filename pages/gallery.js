@@ -18,3 +18,17 @@ function advance(direction) {
 }
 document.querySelector("#prev").onclick = () => advance(-1);
 document.querySelector("#next").onclick = () => advance(1);
+
+const standView = document.querySelector(".stand-view");
+const thumbnails = document.querySelectorAll(".stand-thumbs a");
+for (const thumbnail of thumbnails) {
+  thumbnail.onclick = (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    for (const link of thumbnails) link.removeAttribute("aria-current");
+    thumbnail.setAttribute("aria-current", "true");
+    standView.href = thumbnail.href;
+    standView.querySelector("img").src = thumbnail.href;
+    standView.querySelector("img").alt = thumbnail.querySelector("img").alt;
+  };
+}
